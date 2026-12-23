@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/dbs-pixel-clues",
+  "version": "0.1.0",
+  "description": "Fill a 4\u00d74 color puzzle by checking row and column totals against a fixed target pattern; reveal success only when all clue totals match.",
+  "license": "MIT",
+  "files": [
+    "index.html",
+    "pixel-clues.css",
+    "pixel-clues.js",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/dragon-ball-super-fan-ui.git",
+    "directory": "pixel-clues"
+  }
+}
