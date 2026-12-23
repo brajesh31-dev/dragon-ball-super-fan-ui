@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/dbs-food-token-wallet",
+  "version": "0.1.0",
+  "description": "Allocate pretend festival food points among decorative menu cards with exact costs, remaining balance and undo; no purchases.",
+  "license": "MIT",
+  "files": [
+    "index.html",
+    "food-token-wallet.css",
+    "food-token-wallet.js",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/dragon-ball-super-fan-ui.git",
+    "directory": "food-token-wallet"
+  }
+}
