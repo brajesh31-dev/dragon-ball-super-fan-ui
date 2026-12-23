@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/dbs-fountain-pattern",
+  "version": "0.1.0",
+  "description": "Configure an original decorative fountain diagram with symmetric curves and selectable colors; export the exact visual model, not an engineering design.",
+  "license": "MIT",
+  "files": [
+    "index.html",
+    "fountain-pattern.css",
+    "fountain-pattern.js",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/dragon-ball-super-fan-ui.git",
+    "directory": "fountain-pattern"
+  }
+}
