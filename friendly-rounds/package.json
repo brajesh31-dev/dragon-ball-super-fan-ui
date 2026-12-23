@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/dbs-friendly-rounds",
+  "version": "0.1.0",
+  "description": "Record winners of a fictional noncompetitive tabletop point game using a best-of-three round tally; undo a round and reset.",
+  "license": "MIT",
+  "files": [
+    "index.html",
+    "friendly-rounds.css",
+    "friendly-rounds.js",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/dragon-ball-super-fan-ui.git",
+    "directory": "friendly-rounds"
+  }
+}
