@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/dbs-planet-palette",
+  "version": "0.1.0",
+  "description": "Customize a digital planet palette using hue, saturation and lightness, and calculate a contrasting opposite hue.",
+  "license": "MIT",
+  "files": [
+    "index.html",
+    "planet-palette.css",
+    "planet-palette.js",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/dragon-ball-super-fan-ui.git",
+    "directory": "planet-palette"
+  }
+}
