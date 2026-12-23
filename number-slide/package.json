@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/dbs-number-slide",
+  "version": "0.1.0",
+  "description": "Slide a numbered tile into the empty neighbor to solve a preset 4\u00d74 puzzle, with move count and reversible history.",
+  "license": "MIT",
+  "files": [
+    "index.html",
+    "number-slide.css",
+    "number-slide.js",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/dragon-ball-super-fan-ui.git",
+    "directory": "number-slide"
+  }
+}
