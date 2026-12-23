@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/dbs-travel-leg-math",
+  "version": "0.1.0",
+  "description": "Reorder fictional interplanetary travel legs and calculate cumulative model distance, tracking the exact order and total.",
+  "license": "MIT",
+  "files": [
+    "index.html",
+    "travel-leg-math.css",
+    "travel-leg-math.js",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/dragon-ball-super-fan-ui.git",
+    "directory": "travel-leg-math"
+  }
+}
