@@ -31,6 +31,10 @@ jobs:
         run: |
           mkdir _site
           node -e 'const fs=require("node:fs");for(const file of require("./package.json").files)fs.cpSync(file,"_site/"+file,{recursive:true})'
+      - name: Check complete gallery artifact
+        run: |
+          test "$(find _site -name index.html -type f | wc -l)" -eq 26
+          test "$(find _site -name '*.webp' -type f | wc -l)" -eq 26
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
