@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/dbs-shape-reflection",
+  "version": "0.1.0",
+  "description": "Reflect a colored geometric shape across horizontal or vertical axes and rotate it by 90 degrees; inspect transformed point coordinates.",
+  "license": "MIT",
+  "files": [
+    "index.html",
+    "shape-reflection.css",
+    "shape-reflection.js",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/dragon-ball-super-fan-ui.git",
+    "directory": "shape-reflection"
+  }
+}
