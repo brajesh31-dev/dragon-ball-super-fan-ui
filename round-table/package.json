@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/dbs-round-table",
+  "version": "0.1.0",
+  "description": "Arrange fictional dining guest tokens around six circular seats, rotate the complete table, and prevent duplicate assignments.",
+  "license": "MIT",
+  "files": [
+    "index.html",
+    "round-table.css",
+    "round-table.js",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/dragon-ball-super-fan-ui.git",
+    "directory": "round-table"
+  }
+}
