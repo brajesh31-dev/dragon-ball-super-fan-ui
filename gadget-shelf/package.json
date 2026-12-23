@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/dbs-gadget-shelf",
+  "version": "0.1.0",
+  "description": "Transfer fictional household gadget tokens between display and storage shelves without losing units or exceeding capacities.",
+  "license": "MIT",
+  "files": [
+    "index.html",
+    "gadget-shelf.css",
+    "gadget-shelf.js",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/dragon-ball-super-fan-ui.git",
+    "directory": "gadget-shelf"
+  }
+}
