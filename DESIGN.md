@@ -1,0 +1,3 @@
+# Dragon Ball Super visual language
+
+Cobalt and cyan capsule panels, bright orange controls, white rounded cards and punchy black typography inspired by a playful futuristic festival. Each chapter features an original fan-inspired illustration plus a live model that responds to local state. Festival and household records are fictional, astronomy geometry is decorative and model arithmetic is illustrative, and the printed school records contain only fictional entries. Reversible actions, keyboard-operable controls, safe text rendering, no external requests and responsive layouts support 930, 390 and 320 px widths. Local exports are user-triggered.
