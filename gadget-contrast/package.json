@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/dbs-gadget-contrast",
+  "version": "0.1.0",
+  "description": "Change a decorative household gadget casing and label color; calculate actual WCAG contrast ratio on a live vector display.",
+  "license": "MIT",
+  "files": [
+    "index.html",
+    "gadget-contrast.css",
+    "gadget-contrast.js",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/dragon-ball-super-fan-ui.git",
+    "directory": "gadget-contrast"
+  }
+}
