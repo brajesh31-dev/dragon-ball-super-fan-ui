@@ -1,6 +1,6 @@
 # Dragon Ball Super – Unofficial Fan UI
 
-25 independent functional festival, household, astronomical and puzzle instruments. Inspired by Dragon Ball Super A new title, Beerus, ranked #8 on the chart of [Anime Trending December 20 2026](https://www.animetrending.com/charts/top-anime/2026-12-20). This is a fan project, not an official product. All anime IP rights remain with their owners. MIT covers original software only and not anime IP or fan artwork. Original generated unofficial illustrations; no official frames, logos or copied manga. Fictional local records; not combat, hazardous, gambling or medical advice.
+25 independent functional festival, household, astronomical and puzzle instruments. Inspired by Dragon Ball Super: Beerus, ranked #8 on [Anime Trending December 20 2026](https://www.animetrending.com/charts/top-anime/2026-12-20). This is a fan project, not an official product. All anime IP rights remain with their owners. MIT covers original software only and not anime IP or fan artwork. Original generated unofficial illustrations; no official frames, logos or copied manga. Fictional local records; not combat, hazardous, gambling or medical advice.
 
 Open index.html in a browser using a local static server. Each component also works directly from its folder without a network or package dependencies.
 
