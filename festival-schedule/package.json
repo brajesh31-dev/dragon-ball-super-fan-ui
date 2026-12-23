@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/dbs-festival-schedule",
+  "version": "0.1.0",
+  "description": "Arrange fictional festival events with chosen start and duration; identify actual overlaps and remove the most recently added event.",
+  "license": "MIT",
+  "files": [
+    "index.html",
+    "festival-schedule.css",
+    "festival-schedule.js",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/dragon-ball-super-fan-ui.git",
+    "directory": "festival-schedule"
+  }
+}
