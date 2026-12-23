@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/dbs-food-memory",
+  "version": "0.1.0",
+  "description": "Reveal and match pairs of fictional food-icon cards, count attempts, and restart a fixed sample memory board.",
+  "license": "MIT",
+  "files": [
+    "index.html",
+    "food-memory.css",
+    "food-memory.js",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/dragon-ball-super-fan-ui.git",
+    "directory": "food-memory"
+  }
+}
