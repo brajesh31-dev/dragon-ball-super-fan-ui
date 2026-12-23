@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/dbs-visitor-tickets",
+  "version": "0.1.0",
+  "description": "Issue incrementing fictional visitor passes with selected gate and group size; prevent capacity overflow and cancel the most recent issuance.",
+  "license": "MIT",
+  "files": [
+    "index.html",
+    "visitor-tickets.css",
+    "visitor-tickets.js",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/dragon-ball-super-fan-ui.git",
+    "directory": "visitor-tickets"
+  }
+}
