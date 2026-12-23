@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/dbs-moon-wheel",
+  "version": "0.1.0",
+  "description": "Select a normalized lunar-cycle position and compute illuminated percentage with a changing series of decorative phase cards.",
+  "license": "MIT",
+  "files": [
+    "index.html",
+    "moon-wheel.css",
+    "moon-wheel.js",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/dragon-ball-super-fan-ui.git",
+    "directory": "moon-wheel"
+  }
+}
