@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/dbs-festival-bunting",
+  "version": "0.1.0",
+  "description": "Design decorative pennants with selectable pattern repetition, flag shape and alternating color; export the SVG.",
+  "license": "MIT",
+  "files": [
+    "index.html",
+    "festival-bunting.css",
+    "festival-bunting.js",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/dragon-ball-super-fan-ui.git",
+    "directory": "festival-bunting"
+  }
+}
