@@ -1,0 +1,52 @@
+{
+  "name": "@brajesh31-dev/dragon-ball-super-fan-ui",
+  "version": "0.1.0",
+  "description": "25 original functional cosmic festival components inspired by Dragon Ball Super, unofficial fan UI.",
+  "license": "MIT",
+  "files": [
+    "index.html",
+    "gallery.css",
+    "gallery.js",
+    "art",
+    "README.md",
+    "DESIGN.md",
+    "LICENSE",
+    "festival-schedule",
+    "visitor-tickets",
+    "round-table",
+    "travel-leg-math",
+    "locker-station",
+    "gadget-shelf",
+    "food-token-wallet",
+    "menu-portion-math",
+    "gadget-label-check",
+    "festival-checklist",
+    "planet-scale",
+    "orbit-ellipse",
+    "moon-wheel",
+    "planet-palette",
+    "star-degrees",
+    "number-slide",
+    "food-memory",
+    "pixel-clues",
+    "friendly-rounds",
+    "shape-reflection",
+    "gadget-contrast",
+    "festival-postcard",
+    "festival-bunting",
+    "cosmic-countdown",
+    "fountain-pattern"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/dragon-ball-super-fan-ui.git"
+  },
+  "keywords": [
+    "anime",
+    "fan-ui",
+    "cosmic-festival",
+    "festival-controls",
+    "cosmic-geometry",
+    "accessibility"
+  ]
+}
