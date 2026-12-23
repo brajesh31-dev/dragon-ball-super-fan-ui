@@ -1,0 +1,19 @@
+{
+  "name": "@brajesh31-dev/dbs-festival-postcard",
+  "version": "0.1.0",
+  "description": "Create a fictional festival invitation with editable name, date and color; export the exact standalone SVG.",
+  "license": "MIT",
+  "files": [
+    "index.html",
+    "festival-postcard.css",
+    "festival-postcard.js",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/dragon-ball-super-fan-ui.git",
+    "directory": "festival-postcard"
+  }
+}
