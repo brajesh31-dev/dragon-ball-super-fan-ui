@@ -1,0 +1,4 @@
+# Project-level copy; crawler policy is determined by the host-root /robots.txt.
+User-agent: *
+Disallow:
+Sitemap: https://brajesh31-dev.github.io/dragon-ball-super-fan-ui/sitemap.xml
