@@ -1,0 +1,86 @@
+name: Reproducible bug
+description: Report a non-sensitive issue in a standalone control, gallery, documentation or local archive.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a reproducible problem. Search existing issues first.
+        Do not include credentials, private identifiers, real personal data, exploit details or copied official artwork.
+        For vulnerabilities use the [security policy](https://github.com/brajesh31-dev/dragon-ball-super-fan-ui/blob/main/SECURITY.md).
+  - type: input
+    id: component
+    attributes:
+      label: Affected component or path
+      description: Use the component directory (for example visitor-tickets), gallery, documentation or packaging path.
+      placeholder: visitor-tickets
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where did it happen?
+      options:
+        - Deployed Pages gallery
+        - Deployed standalone component
+        - Local source server
+        - Local archive installation
+        - Documentation or source review
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Source revision or demo URL
+      description: Give the commit SHA or the actual Pages URL and note if the revision is unknown.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser, OS, viewport and input method
+      description: Use "not applicable" for packaging-only problems and include Node/npm versions below.
+      placeholder: Chrome / OS / 390px / touch or keyboard
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Use fictional data. Include how the component was opened and exact actions or commands.
+      placeholder: |
+        1. Open ...
+        2. Enter ...
+        3. Activate ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Describe the visible state, boundary validation, keyboard behavior or archive result expected.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the visible result, sanitized error, and whether the existing state was preserved.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Optional evidence and related checks
+      description: Include sanitized logs, a minimal standalone reproduction, keyboard/focus evidence or exact package command. Do not include private records or unauthorized media.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Reporting checklist
+      options:
+        - label: I searched existing reports and am describing a specific problem.
+          required: true
+        - label: I have removed sensitive information and am not publicly disclosing a vulnerability.
+          required: true
