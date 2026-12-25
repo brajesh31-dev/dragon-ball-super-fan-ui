@@ -1,0 +1,62 @@
+name: Feature or interaction improvement
+description: Propose a concrete improvement with user-visible behavior and verification criteria.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This unofficial library focuses on working standalone controls with documented interactions.
+        Read the [contribution guidance](https://github.com/brajesh31-dev/dragon-ball-super-fan-ui/blob/main/CONTRIBUTING.md) and
+        [design handbook](https://github.com/brajesh31-dev/dragon-ball-super-fan-ui/blob/main/DESIGN.md).
+        Do not request redistribution of official artwork, protected music or private assets.
+  - type: input
+    id: component
+    attributes:
+      label: Component or area
+      description: Identify the relevant source directory, gallery, documentation or clearly distinct new control.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem and current limitation
+      description: Explain who would use this and what cannot be done reliably today. Fictional examples are preferred.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed behavior
+      description: Describe input, state changes, output, reset or undo where relevant, and why this is distinct from existing controls.
+    validations:
+      required: true
+  - type: textarea
+    id: interaction
+    attributes:
+      label: Interaction, accessibility and visual fit
+      description: Explain keyboard, focus, responsive layouts and meaningful motion or reduced-motion behavior when applicable. Non-visual changes may say not applicable with a reason.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Acceptance and regression checks
+      description: Give observable checks, including invalid or boundary inputs where relevant. Explain how to keep existing controls working.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and integration impact
+      description: Compare the smallest useful change with alternatives; mention dependencies, data, packaging or assets if affected. No new permission or publication is implied.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Proposal checklist
+      options:
+        - label: I checked for a similar existing component or request.
+          required: true
+        - label: I understand the project is unofficial and any proposed assets must have documented rights.
+          required: true
