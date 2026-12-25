@@ -27,6 +27,10 @@ jobs:
           node tools/verify-all.cjs
       - name: Verify clean package installs
         run: bash tools/verify-pack.sh
+      - name: Verify private code-only stage, archives and browser
+        run: |
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/dragon-ball-super-browser/node_modules/playwright"
+          node tools/verify-code-only.cjs
       - name: Assemble gallery
         run: |
           mkdir _site
