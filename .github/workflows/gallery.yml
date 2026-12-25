@@ -31,10 +31,81 @@ jobs:
         run: |
           mkdir _site
           node -e 'const fs=require("node:fs");for(const file of require("./package.json").files)fs.cpSync(file,"_site/"+file,{recursive:true})'
+          cp robots.txt sitemap.xml _site/
       - name: Check complete gallery artifact
         run: |
           test "$(find _site -name index.html -type f | wc -l)" -eq 26
           test "$(find _site -name '*.webp' -type f | wc -l)" -eq 26
+          python3 - <<'PY'
+          import json
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          base = "https://brajesh31-dev.github.io/dragon-ball-super-fan-ui/"
+          site = Path("_site")
+          manifest = json.loads(Path("package.json").read_text(encoding="utf-8"))
+          standalone = [entry for entry in manifest["files"] if (site / entry / "index.html").is_file()]
+          assert len(standalone) == 25 and len(set(standalone)) == 25
+          expected = [base] + [base + slug + "/" for slug in standalone]
+          namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+          xml = ET.fromstring((site / "sitemap.xml").read_bytes())
+          assert xml.tag == namespace + "urlset"
+          locs = [node.find(namespace + "loc").text for node in xml.findall(namespace + "url")]
+          assert locs == expected, (locs, expected)
+          assert len(set(locs)) == 26
+          for filename in ("robots.txt", "sitemap.xml"):
+              assert (site / filename).read_bytes() == Path(filename).read_bytes()
+          robots = (site / "robots.txt").read_text(encoding="utf-8")
+          assert [line for line in robots.splitlines() if not line.startswith("#")] == [
+              "User-agent: *", "Disallow:", "Sitemap: " + base + "sitemap.xml"
+          ]
+
+          class Head(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.in_head = False
+                  self.meta = []
+                  self.canonicals = []
+                  self.titles = []
+                  self.in_title = False
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "head":
+                      self.in_head = True
+                  if not self.in_head:
+                      return
+                  if tag == "meta":
+                      self.meta.append((attrs.get("name") or attrs.get("property"), attrs.get("content")))
+                  if tag == "link" and attrs.get("rel") == "canonical":
+                      self.canonicals.append(attrs.get("href"))
+                  if tag == "title":
+                      self.in_title = True
+              def handle_endtag(self, tag):
+                  if tag == "head":
+                      self.in_head = False
+                  if tag == "title":
+                      self.in_title = False
+              def handle_data(self, data):
+                  if self.in_title:
+                      self.titles.append(data)
+
+          head = Head()
+          head.feed((site / "index.html").read_text(encoding="utf-8"))
+          assert head.canonicals == [base]
+          assert len(head.titles) == 1 and head.titles[0]
+          metadata = dict(head.meta)
+          keys = ["description", "og:type", "og:site_name", "og:title", "og:description",
+                  "og:url", "twitter:card", "twitter:title", "twitter:description"]
+          for key in keys:
+              assert len([value for name, value in head.meta if name == key]) == 1
+              assert metadata[key]
+          assert metadata["og:type"] == "website" and metadata["og:url"] == base
+          assert metadata["twitter:card"] == "summary"
+          assert metadata["og:title"] == metadata["twitter:title"] == head.titles[0]
+          assert metadata["og:description"] == metadata["twitter:description"] == metadata["description"]
+          print("Verified SEO metadata and 26 distinct public URLs")
+          PY
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
