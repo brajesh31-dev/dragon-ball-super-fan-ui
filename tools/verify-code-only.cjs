@@ -155,7 +155,7 @@ function verifyArchives(tmp, stagePath, stage) {
     const installed = path.join(install, 'node_modules', manifest.name);
     verifyTree(installed, files);
     if (!slug) umbrella = installed;
-    console.log('Private offline archive verified:', manifest.name + '@' + manifest.version, files.size + ' files', 'sha256=' + sha256, sha512);
+    console.log(manifest.private === true ? 'Private offline archive verified:' : 'Neutral distribution archive verified:', manifest.name + '@' + manifest.version, files.size + ' files', 'sha256=' + sha256, sha512);
   }
   assert.equal(registryNames.size, 26);
   assert.ok(umbrella);
@@ -195,4 +195,4 @@ function verify() {
   }
 }
 if (require.main === module) verify();
-module.exports = {adaptBrowserSuites, exactInventory, verifyNeutralMetadata, expectedPackage};
+module.exports = {adaptBrowserSuites, exactInventory, verifyNeutralMetadata, expectedPackage, verifyTree, verifyArchives, verifyNeutralBrowser};
