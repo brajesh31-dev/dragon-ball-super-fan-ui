@@ -1,0 +1,12 @@
+
+# Accessibility and interaction review
+
+The current source includes labels, native buttons/inputs/selects, SVG and readable summaries, focus-visible styling and reduced-motion CSS. The gallery uses native card selection, search, category controls and a titled same-origin iframe. These are useful foundations, not accessibility certification.
+
+Use keyboard Tab/Shift+Tab through the gallery, native Enter/Space, arrows on selects/ranges, ordinary text editing, and verify focus when trying a chapter and returning from iframe. Each independent page should preserve a meaningful label and keyboard operation. Dynamic list/button redraw can replace focused elements; test after Visitor Tickets issue/undo, Gadget Shelf transfer, Food Token Wallet selection, Star Degrees edge toggle, Number Slide move and Pixel Clues activation. A screenshot or passing pointer click is not a keyboard/focus test. Check disabled choices and textual rejection, not only color.
+
+Inspect relevant state: visible ticket capacity and duplicate rejection, textual cumulative distance, symbolic wallet balance, pressed/filter state for visible tasks, text coordinates/ratio for decorative geometry, matched/hidden cards, timer READY/PAUSED/RUNNING/COMPLETE. Decorative visuals should not be essential to understanding model. Check whether updated outputs are announced by assistive technology rather than assuming all summary text is a live status region. Use synthetic data and no real-world procedure or scientific claim.
+
+At 930, 390, 320px check initial and post-interaction overflow, long text, focus outlines and visible target sizes. At 200% zoom test reflow and control availability; check actual contrast of orange/cobalt states, disabled labels and summaries. Gadget Contrast calculates actual contrast for the two chosen colors, not all UI combinations. Test reduced-motion preference and verify model action remains clear without animation. Timer remains local and is not a safety alarm; no external notification or audio is part of accessibility.
+
+Strict original-code candidate excludes HTML and illustrations, including neutral placeholders. Consumers supply compatible labelled markup, independent lawful art and isolated document, so their actual accessibility requires separate review. Three named-runtime controls remain original source-only. Report exact source/installed SHA, archive identity if relevant, browser, assistive technology, viewport, zoom, motion and native state expected/observed. Never attach protected or sensitive materials.
