@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "component": "fountain-pattern",
+  "baselineCommit": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "source": {
+    "entry": "index.html",
+    "script": "fountain-pattern.js",
+    "style": "fountain-pattern.css",
+    "art": "assets/fountain-pattern.webp",
+    "sha256": {
+      "index.html": "ed20042068ac06a6095f67e05c5e8d981177391195aa519de4c09b10009040af",
+      "fountain-pattern.js": "a4df491126b2dd35c3e57d4330e196915c70c7537c1ebabc8ddc0a1e12b37a09",
+      "fountain-pattern.css": "9f4af4a7265092796df0af449e04101d656af2b62f959abf724069f224f9785f",
+      "assets/fountain-pattern.webp": "284fe3c36c0ddc2296b3ee0e5c12c6fcd1bec2de5bdca926f164185d89ce9aea"
+    }
+  },
+  "package": {
+    "name": "@brajesh31-dev/dbs-fountain-pattern",
+    "version": "0.1.0",
+    "sourceVersion": "0.1.0",
+    "plannedCodeVersion": "0.1.0",
+    "sourceIsIllustrated": true,
+    "codeOnlyCandidate": true,
+    "availability": "conditional, not verified v0.1.0 publication"
+  },
+  "controls": [
+    {
+      "selector": "#pairs",
+      "domType": "HTMLInputElement",
+      "markupAttributes": {
+        "id": "pairs",
+        "type": "range",
+        "min": "1",
+        "max": "6"
+      }
+    },
+    {
+      "selector": "#height",
+      "domType": "HTMLInputElement",
+      "markupAttributes": {
+        "id": "height",
+        "type": "range",
+        "min": "40",
+        "max": "140"
+      }
+    },
+    {
+      "selector": "#color",
+      "domType": "HTMLSelectElement",
+      "markupAttributes": {
+        "id": "color"
+      }
+    },
+    {
+      "selector": "#save",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "save"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "selector": "#arcs",
+      "domType": "SVGGElement",
+      "markupAttributes": {
+        "id": "arcs"
+      }
+    },
+    {
+      "selector": "#fountain",
+      "domType": "SVGSVGElement",
+      "markupAttributes": {
+        "id": "fountain",
+        "xmlns": "http://www.w3.org/2000/svg",
+        "viewbox": "0 0 340 240"
+      }
+    },
+    {
+      "selector": "#summary",
+      "domType": "HTMLSpanElement",
+      "markupAttributes": {
+        "id": "summary"
+      }
+    }
+  ],
+  "customEvents": [],
+  "runtimeExports": [],
+  "state": "Pair count 1–6 produces two symmetric decorative paths per pair. Height/color adjust path geometry and stroke; summary reports total arcs twice pair count. Export current SVG as fountain.svg, not real hydraulic/engineering design or source artwork."
+}
