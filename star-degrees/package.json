@@ -1,6 +1,7 @@
 {
   "name": "@brajesh31-dev/dbs-star-degrees",
   "version": "0.1.0",
+  "private": true,
   "description": "Build a decorative constellation by toggling connections between fictional stars; show each star\u2019s degree and total links.",
   "license": "MIT",
   "files": [
