@@ -1,0 +1,1230 @@
+{
+  "schemaVersion": 1,
+  "sourceBaseline": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "repo": "brajesh31-dev/dragon-ball-super-fan-ui",
+  "version": "0.1.0",
+  "licenseSha256": "0e8b4285c37072fc61e6d86f56f18da78166d4398ca0cd91d2ff8c408d004fe1",
+  "umbrellaBaseName": "dragon-ball-super-fan-ui",
+  "currentControls": 25,
+  "held": [
+    {
+      "slug": "friendly-rounds",
+      "reasons": [
+        "JS hardcodes named franchise characters. Entire original component stays source-only, not rewritten."
+      ],
+      "sourceFiles": {
+        "friendly-rounds/friendly-rounds.js": "4f5a5d473d5889fda714f4f0415e1253360f9a038bd05c461124ec67e697fac5",
+        "friendly-rounds/friendly-rounds.css": "39aec66948a0c918d07c0535ac9a7ed13c026d49f52d883ca807e6d3f4e979e6"
+      }
+    },
+    {
+      "slug": "locker-station",
+      "reasons": [
+        "JS hardcodes named franchise characters. Entire original component stays source-only, not rewritten."
+      ],
+      "sourceFiles": {
+        "locker-station/locker-station.js": "1ae81b00df179d358802f88b241b82d4ec45825efbac0284e940ff1ecc6b635f",
+        "locker-station/locker-station.css": "7f5e94d32089b4f6076a2df8c3154780b729883c53d80d2cff9f5c2a9fbf40ef"
+      }
+    },
+    {
+      "slug": "round-table",
+      "reasons": [
+        "JS hardcodes named franchise characters. Entire original component stays source-only, not rewritten."
+      ],
+      "sourceFiles": {
+        "round-table/round-table.js": "e79ee6e77c9ccbc5654bd5f5c228e4bf1bba241d97b32f0d0ad46580cfef6d13",
+        "round-table/round-table.css": "b9919163d2c73ffbe8797fe4fb93924bd396b0ffecfa800935e7b00918a97d08"
+      }
+    }
+  ],
+  "eligible": [
+    {
+      "slug": "cosmic-countdown",
+      "baseName": "dbs-cosmic-countdown",
+      "description": "Operate a local model festival countdown with start, pause, resume and reset; the radial progress represents remaining time.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "ring",
+          "element": "circle",
+          "transform": "rotate(-90 110 110)",
+          "cx": "110",
+          "cy": "110",
+          "r": "90",
+          "fill": "none",
+          "stroke": "#f98d2d"
+        },
+        {
+          "id": "time",
+          "element": "text",
+          "x": "110",
+          "y": "119",
+          "fill": "#163b7d",
+          "font-size": "35",
+          "text-anchor": "middle"
+        },
+        {
+          "id": "duration",
+          "element": "select",
+          "options": [
+            {
+              "value": "10"
+            },
+            {
+              "value": "20"
+            },
+            {
+              "value": "30"
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "element": "button"
+        },
+        {
+          "id": "pause",
+          "element": "button"
+        },
+        {
+          "id": "reset",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "cosmic-countdown/cosmic-countdown.js": "112d21662f2db3eb0ffa0ff0cfe48839eb5f55e968698f30fc8491a3f3714ad1",
+        "cosmic-countdown/cosmic-countdown.css": "8148bf50cde01323642fce6939776529d7680de86f245c3bd7e25ae27990e87f"
+      }
+    },
+    {
+      "slug": "festival-bunting",
+      "baseName": "dbs-festival-bunting",
+      "description": "Design decorative pennants with selectable pattern repetition, flag shape and alternating color; export the SVG.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "bunting",
+          "element": "svg",
+          "viewbox": "0 0 340 210"
+        },
+        {
+          "id": "flags",
+          "element": "g"
+        },
+        {
+          "id": "repeat",
+          "element": "input",
+          "type": "range",
+          "value": "6",
+          "min": "3",
+          "max": "10"
+        },
+        {
+          "id": "shape",
+          "element": "select",
+          "options": [
+            {
+              "value": "Point"
+            },
+            {
+              "value": "Swallowtail"
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "element": "select",
+          "options": [
+            {
+              "value": "#ff8a2a"
+            },
+            {
+              "value": "#1866c1"
+            }
+          ]
+        },
+        {
+          "id": "save",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "festival-bunting/festival-bunting.js": "b4c27e0872f2e720c8ef07014569486dec8943d8d81346ac2bc9ac72525f970a",
+        "festival-bunting/festival-bunting.css": "e49d3409414f158358e3ee470d20feb1b94abc3eee22ca47e76f03a49dae474a"
+      }
+    },
+    {
+      "slug": "festival-checklist",
+      "baseName": "dbs-festival-checklist",
+      "description": "Maintain an editable fictional festival setup checklist with categories, completion progress, filtering and JSON export.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "list",
+          "element": "div"
+        },
+        {
+          "id": "progress",
+          "element": "progress",
+          "max": "1"
+        },
+        {
+          "id": "progress-text",
+          "element": "p"
+        },
+        {
+          "id": "task",
+          "element": "input",
+          "value": "Place signs",
+          "maxlength": "40"
+        },
+        {
+          "id": "add",
+          "element": "button"
+        },
+        {
+          "id": "todo",
+          "element": "input",
+          "type": "checkbox"
+        },
+        {
+          "id": "clear",
+          "element": "button"
+        },
+        {
+          "id": "save",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "festival-checklist/festival-checklist.js": "4add7953d378b6a7b5564faf0fe5e99bb1ad7927094c271fad82535408e06216",
+        "festival-checklist/festival-checklist.css": "e44b2f22125fa785436ca7eab8b0f83e55a96a30457529785f56b4a2be2e010e"
+      }
+    },
+    {
+      "slug": "festival-postcard",
+      "baseName": "dbs-festival-postcard",
+      "description": "Create a fictional festival invitation with editable name, date and color; export the exact standalone SVG.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "postcard",
+          "element": "svg",
+          "viewbox": "0 0 340 220"
+        },
+        {
+          "id": "accent",
+          "element": "rect",
+          "x": "10",
+          "y": "10",
+          "width": "320",
+          "height": "70",
+          "fill": "#176bc9"
+        },
+        {
+          "id": "title",
+          "element": "text",
+          "x": "25",
+          "y": "70",
+          "fill": "white",
+          "font-size": "23"
+        },
+        {
+          "id": "date",
+          "element": "text",
+          "x": "25",
+          "y": "120",
+          "fill": "#153f81",
+          "font-size": "20"
+        },
+        {
+          "id": "guest",
+          "element": "text",
+          "x": "25",
+          "y": "155",
+          "fill": "#153f81",
+          "font-size": "18"
+        },
+        {
+          "id": "event",
+          "element": "input",
+          "value": "Cosmic garden",
+          "maxlength": "20"
+        },
+        {
+          "id": "name",
+          "element": "input",
+          "value": "Guest A",
+          "maxlength": "20"
+        },
+        {
+          "id": "day",
+          "element": "input",
+          "type": "date",
+          "value": "2026-12-23"
+        },
+        {
+          "id": "color",
+          "element": "select",
+          "options": [
+            {
+              "value": "#176bc9"
+            },
+            {
+              "value": "#d56024"
+            }
+          ]
+        },
+        {
+          "id": "export",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "festival-postcard/festival-postcard.js": "e246c24db80c65fb6cc9b47eb83b7b5aca97cfe34d25996641f4f351b0ad96f5",
+        "festival-postcard/festival-postcard.css": "5bf0b5a40960d86c4604cadb73735600e4eb4c8bba143c19ccd01cf339ffad8c"
+      }
+    },
+    {
+      "slug": "festival-schedule",
+      "baseName": "dbs-festival-schedule",
+      "description": "Arrange fictional festival events with chosen start and duration; identify actual overlaps and remove the most recently added event.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "events",
+          "element": "div"
+        },
+        {
+          "id": "conflicts",
+          "element": "p"
+        },
+        {
+          "id": "name",
+          "element": "input",
+          "value": "Cosmic music",
+          "maxlength": "35"
+        },
+        {
+          "id": "time",
+          "element": "input",
+          "type": "time",
+          "value": "10:30"
+        },
+        {
+          "id": "duration",
+          "element": "input",
+          "type": "range",
+          "value": "45",
+          "min": "15",
+          "max": "120",
+          "step": "15"
+        },
+        {
+          "id": "add",
+          "element": "button"
+        },
+        {
+          "id": "undo",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "festival-schedule/festival-schedule.js": "771b5b057196095278284c276e0b11cef4105c66deeb5495767cc75b7ab29b65",
+        "festival-schedule/festival-schedule.css": "abfc1233f30511313172a8b9d18060e7ada3e32f4d5d11b2f78b0045c615c1f5"
+      }
+    },
+    {
+      "slug": "food-memory",
+      "baseName": "dbs-food-memory",
+      "description": "Reveal and match pairs of fictional food-icon cards, count attempts, and restart a fixed sample memory board.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "board",
+          "element": "div"
+        },
+        {
+          "id": "result",
+          "element": "p"
+        },
+        {
+          "id": "hide",
+          "element": "button"
+        },
+        {
+          "id": "reset",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "food-memory/food-memory.js": "3c71096997ec4524b711e48b258b2476b45816941379ae4718f51223940322f9",
+        "food-memory/food-memory.css": "dab7dac42b87932aef711aa86112227a01860866d973bc85675af82b2dc23096"
+      }
+    },
+    {
+      "slug": "food-token-wallet",
+      "baseName": "dbs-food-token-wallet",
+      "description": "Allocate pretend festival food points among decorative menu cards with exact costs, remaining balance and undo; no purchases.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "menu",
+          "element": "div"
+        },
+        {
+          "id": "balance",
+          "element": "p"
+        },
+        {
+          "id": "undo",
+          "element": "button"
+        },
+        {
+          "id": "reset",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "food-token-wallet/food-token-wallet.js": "35f113d055a32cc242c713af991f345a9b1295954c6d7adb223c472d7ab70c51",
+        "food-token-wallet/food-token-wallet.css": "0c29087d210818b1ea3aa1c55248806e55e36b514321a6ac58b397a8714e7069"
+      }
+    },
+    {
+      "slug": "fountain-pattern",
+      "baseName": "dbs-fountain-pattern",
+      "description": "Configure an original decorative fountain diagram with symmetric curves and selectable colors; export the exact visual model, not an engineering design.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "fountain",
+          "element": "svg",
+          "viewbox": "0 0 340 240"
+        },
+        {
+          "id": "arcs",
+          "element": "g"
+        },
+        {
+          "id": "pairs",
+          "element": "input",
+          "type": "range",
+          "value": "3",
+          "min": "1",
+          "max": "6"
+        },
+        {
+          "id": "height",
+          "element": "input",
+          "type": "range",
+          "value": "85",
+          "min": "40",
+          "max": "140"
+        },
+        {
+          "id": "color",
+          "element": "select",
+          "options": [
+            {
+              "value": "#2a91df"
+            },
+            {
+              "value": "#ee842d"
+            },
+            {
+              "value": "#58c5dc"
+            }
+          ]
+        },
+        {
+          "id": "save",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "fountain-pattern/fountain-pattern.js": "a4df491126b2dd35c3e57d4330e196915c70c7537c1ebabc8ddc0a1e12b37a09",
+        "fountain-pattern/fountain-pattern.css": "9f4af4a7265092796df0af449e04101d656af2b62f959abf724069f224f9785f"
+      }
+    },
+    {
+      "slug": "gadget-contrast",
+      "baseName": "dbs-gadget-contrast",
+      "description": "Change a decorative household gadget casing and label color; calculate actual WCAG contrast ratio on a live vector display.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "gadget",
+          "element": "div"
+        },
+        {
+          "id": "screen",
+          "element": "span"
+        },
+        {
+          "id": "ratio",
+          "element": "p"
+        },
+        {
+          "id": "case",
+          "element": "input",
+          "type": "color",
+          "value": "#1769c2"
+        },
+        {
+          "id": "label",
+          "element": "input",
+          "type": "color",
+          "value": "#ffffff"
+        },
+        {
+          "id": "bw",
+          "element": "button"
+        },
+        {
+          "id": "swap",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "gadget-contrast/gadget-contrast.js": "3b8ddc32175be04c550651f27b8e9d84f67cd072d1bb71e013633583a62b4418",
+        "gadget-contrast/gadget-contrast.css": "7ce727ff88ec335ea67203fe77e1354629a7f180286f843181f41cfeb601bc27"
+      }
+    },
+    {
+      "slug": "gadget-label-check",
+      "baseName": "dbs-gadget-label-check",
+      "description": "Generate and validate a toy gadget-label check digit using a weighted digit-sum model. Not a real barcode standard.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "label",
+          "element": "div"
+        },
+        {
+          "id": "code",
+          "element": "strong"
+        },
+        {
+          "id": "stripes",
+          "element": "div"
+        },
+        {
+          "id": "validation",
+          "element": "p"
+        },
+        {
+          "id": "payload",
+          "element": "input",
+          "value": "12345",
+          "maxlength": "5"
+        },
+        {
+          "id": "generate",
+          "element": "button"
+        },
+        {
+          "id": "input",
+          "element": "input",
+          "value": "12345",
+          "maxlength": "6"
+        },
+        {
+          "id": "check",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "gadget-label-check/gadget-label-check.js": "0a21f1da6187fdbc185550f68dd4ae0bd97df6f2d741517d10727975d685dcaf",
+        "gadget-label-check/gadget-label-check.css": "2f512f9831908f1441e46545cba8c6802a6aa86ba5c3608315793cd9d9e11c04"
+      }
+    },
+    {
+      "slug": "gadget-shelf",
+      "baseName": "dbs-gadget-shelf",
+      "description": "Transfer fictional household gadget tokens between display and storage shelves without losing units or exceeding capacities.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "shelves",
+          "element": "div"
+        },
+        {
+          "id": "count",
+          "element": "p"
+        },
+        {
+          "id": "kind",
+          "element": "select",
+          "options": [
+            {
+              "value": "lamp"
+            },
+            {
+              "value": "clock"
+            },
+            {
+              "value": "fan"
+            }
+          ]
+        },
+        {
+          "id": "display",
+          "element": "button"
+        },
+        {
+          "id": "storage",
+          "element": "button"
+        },
+        {
+          "id": "undo",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "gadget-shelf/gadget-shelf.js": "78c310887b2382f0a73eccb34bea8573a8b70a379a20e64ccf0dd1653bba3066",
+        "gadget-shelf/gadget-shelf.css": "aeba61304ca0b91aac2d12cfd52a0a1ae2376c89e3a3147be419bb8f3e0c1bb0"
+      }
+    },
+    {
+      "slug": "menu-portion-math",
+      "baseName": "dbs-menu-portion-math",
+      "description": "Scale fictional decorative menu-card quantities by the number of diners; display exact model totals, not cooking instructions.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "portions",
+          "element": "div"
+        },
+        {
+          "id": "diners",
+          "element": "input",
+          "type": "range",
+          "value": "4",
+          "min": "1",
+          "max": "10"
+        },
+        {
+          "id": "menu",
+          "element": "select",
+          "options": [
+            {
+              "value": "A"
+            },
+            {
+              "value": "B"
+            }
+          ]
+        },
+        {
+          "id": "export",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "menu-portion-math/menu-portion-math.js": "78ce01ed89efb53144d6ae43c678bc24841581ba647c6dbd5bfef661c68e6e6e",
+        "menu-portion-math/menu-portion-math.css": "f5bcc6444fcd70a9a1fd1fac942457f256748cb9a71dc192fc6e4f1e60b43733"
+      }
+    },
+    {
+      "slug": "moon-wheel",
+      "baseName": "dbs-moon-wheel",
+      "description": "Select a normalized lunar-cycle position and compute illuminated percentage with a changing series of decorative phase cards.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "phases",
+          "element": "div"
+        },
+        {
+          "id": "illum",
+          "element": "p"
+        },
+        {
+          "id": "phase",
+          "element": "input",
+          "type": "range",
+          "value": "2",
+          "min": "0",
+          "max": "8"
+        },
+        {
+          "id": "next",
+          "element": "button"
+        },
+        {
+          "id": "reset",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "moon-wheel/moon-wheel.js": "70b145d4bb6ecaa00befc60dbe8aa6533876c61c2eff3fd9cb0ac7427b837263",
+        "moon-wheel/moon-wheel.css": "7b3263196c0d6570712cfc671af61e8cace3394cd5dbbe86345609b8d14295ca"
+      }
+    },
+    {
+      "slug": "number-slide",
+      "baseName": "dbs-number-slide",
+      "description": "Slide a numbered tile into the empty neighbor to solve a preset 4×4 puzzle, with move count and reversible history.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "grid",
+          "element": "div"
+        },
+        {
+          "id": "result",
+          "element": "p"
+        },
+        {
+          "id": "undo",
+          "element": "button"
+        },
+        {
+          "id": "reset",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "number-slide/number-slide.js": "55b17677d547fb65baa623aa804997f857101541d467bafc2400736ab14b3a18",
+        "number-slide/number-slide.css": "0f46f7d8ba559c49617c497030d806d0955a101bcfde0a35b2e9b4072d9098b0"
+      }
+    },
+    {
+      "slug": "orbit-ellipse",
+      "baseName": "dbs-orbit-ellipse",
+      "description": "Move an illustrative point around a geometric ellipse, change its vertical radius, and display actual model coordinates; not orbital physics.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "orbit",
+          "element": "svg",
+          "viewbox": "0 0 320 240"
+        },
+        {
+          "id": "track",
+          "element": "ellipse",
+          "cx": "160",
+          "cy": "120",
+          "fill": "none",
+          "stroke": "#7ad5ed"
+        },
+        {
+          "id": "point",
+          "element": "circle",
+          "r": "10",
+          "fill": "#72dcf0",
+          "stroke": "white"
+        },
+        {
+          "id": "coords",
+          "element": "p"
+        },
+        {
+          "id": "angle",
+          "element": "input",
+          "type": "range",
+          "value": "0",
+          "min": "0",
+          "max": "360"
+        },
+        {
+          "id": "radius",
+          "element": "input",
+          "type": "range",
+          "value": "70",
+          "min": "20",
+          "max": "90"
+        },
+        {
+          "id": "quarter",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "orbit-ellipse/orbit-ellipse.js": "d6b7720f9e2b52efa831f1bc7560a7f1fc66539ee899f41ca65702deefba76dc",
+        "orbit-ellipse/orbit-ellipse.css": "fb2bd294110c39f5152757a09c1dbcd2e9e21a9cbf36548562814577662a2670"
+      }
+    },
+    {
+      "slug": "pixel-clues",
+      "baseName": "dbs-pixel-clues",
+      "description": "Fill a 4×4 color puzzle by checking row and column totals against a fixed target pattern; reveal success only when all clue totals match.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "grid",
+          "element": "div"
+        },
+        {
+          "id": "result",
+          "element": "p"
+        },
+        {
+          "id": "undo",
+          "element": "button"
+        },
+        {
+          "id": "reset",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "pixel-clues/pixel-clues.js": "643a201c1bf824c41dfac9a5728a85592da7c89f54bc13626f12aa268db8244a",
+        "pixel-clues/pixel-clues.css": "4f60533398e6f01933a696f24c86f9af19326e22a4b92e4de4f0dfa35d4a6557"
+      }
+    },
+    {
+      "slug": "planet-palette",
+      "baseName": "dbs-planet-palette",
+      "description": "Customize a digital planet palette using hue, saturation and lightness, and calculate a contrasting opposite hue.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "swatches",
+          "element": "div"
+        },
+        {
+          "id": "primary",
+          "element": "div"
+        },
+        {
+          "id": "opposite",
+          "element": "div"
+        },
+        {
+          "id": "value",
+          "element": "p"
+        },
+        {
+          "id": "hue",
+          "element": "input",
+          "type": "range",
+          "value": "210",
+          "min": "0",
+          "max": "359"
+        },
+        {
+          "id": "sat",
+          "element": "input",
+          "type": "range",
+          "value": "80",
+          "min": "0",
+          "max": "100"
+        },
+        {
+          "id": "light",
+          "element": "input",
+          "type": "range",
+          "value": "50",
+          "min": "10",
+          "max": "90"
+        },
+        {
+          "id": "swap",
+          "element": "button"
+        },
+        {
+          "id": "save",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "planet-palette/planet-palette.js": "b8ba4489859b025361226b4f41eedeff3243ba9e2707cc565165b6dfeee031ed",
+        "planet-palette/planet-palette.css": "35eeb7c6a4155a5dba4a575399f84a56aadf3a6987f82d9be060c3f2bf41a233"
+      }
+    },
+    {
+      "slug": "planet-scale",
+      "baseName": "dbs-planet-scale",
+      "description": "Compare decorative fictional planet disks using actual radius scaling and mathematical area ratios; not real astronomy data.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "planets",
+          "element": "svg",
+          "viewbox": "0 0 320 200"
+        },
+        {
+          "id": "p1",
+          "element": "circle",
+          "cx": "80",
+          "cy": "100",
+          "fill": "#f79332"
+        },
+        {
+          "id": "p2",
+          "element": "circle",
+          "cx": "240",
+          "cy": "100",
+          "fill": "#58c8e0"
+        },
+        {
+          "id": "ratio",
+          "element": "p"
+        },
+        {
+          "id": "r1",
+          "element": "input",
+          "type": "range",
+          "value": "30",
+          "min": "10",
+          "max": "70"
+        },
+        {
+          "id": "r2",
+          "element": "input",
+          "type": "range",
+          "value": "60",
+          "min": "10",
+          "max": "70"
+        },
+        {
+          "id": "swap",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "planet-scale/planet-scale.js": "a61547b9c6cecebfa5f13147343644ca96993d4da9833e93e1d217db6caf0dc5",
+        "planet-scale/planet-scale.css": "20af498dcfabdb5fa06d512d17b3439933dafce17d69dd4263ae593b443d4fd5"
+      }
+    },
+    {
+      "slug": "shape-reflection",
+      "baseName": "dbs-shape-reflection",
+      "description": "Reflect a colored geometric shape across horizontal or vertical axes and rotate it by 90 degrees; inspect transformed point coordinates.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "plane",
+          "element": "svg",
+          "viewbox": "0 0 280 280"
+        },
+        {
+          "id": "shape",
+          "element": "polygon",
+          "fill": "#f8993c",
+          "stroke": "#1c4b8e"
+        },
+        {
+          "id": "coords",
+          "element": "p"
+        },
+        {
+          "id": "flip-x",
+          "element": "button"
+        },
+        {
+          "id": "flip-y",
+          "element": "button"
+        },
+        {
+          "id": "rotate",
+          "element": "button"
+        },
+        {
+          "id": "undo",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "shape-reflection/shape-reflection.js": "bb3b75563de75eda5db731b702e8a50dfd8a09a7a73074c572f3526a7c33d9e2",
+        "shape-reflection/shape-reflection.css": "8ff6b99dd5252aa90ceaee6e325295578eea7d6bd611f4ba61818e3b8aba96a6"
+      }
+    },
+    {
+      "slug": "star-degrees",
+      "baseName": "dbs-star-degrees",
+      "description": "Build a decorative constellation by toggling connections between fictional stars; show each star’s degree and total links.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "sky",
+          "element": "svg",
+          "viewbox": "0 0 320 240"
+        },
+        {
+          "id": "links",
+          "element": "g"
+        },
+        {
+          "id": "stars",
+          "element": "g"
+        },
+        {
+          "id": "degrees",
+          "element": "div"
+        },
+        {
+          "id": "choices",
+          "element": "div"
+        },
+        {
+          "id": "reset",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "star-degrees/star-degrees.js": "dcb49c83542c7b50ee439010e32f9ac95d39857f1f5ee0c721f7a8edc7371b86",
+        "star-degrees/star-degrees.css": "68e69c20b350aa70cada8bfafa0aff7548312bd80554d92adc6d1867be44286b"
+      }
+    },
+    {
+      "slug": "travel-leg-math",
+      "baseName": "dbs-travel-leg-math",
+      "description": "Reorder fictional interplanetary travel legs and calculate cumulative model distance, tracking the exact order and total.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "legs",
+          "element": "div"
+        },
+        {
+          "id": "undo",
+          "element": "button"
+        },
+        {
+          "id": "reset",
+          "element": "button"
+        },
+        {
+          "id": "save",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "travel-leg-math/travel-leg-math.js": "746333af6a30afd2764b02a2db75f566ba981139f4a963d7b05e7bd1ce7d8d93",
+        "travel-leg-math/travel-leg-math.css": "df4171fead9e5a8bbcfc34c65011c5661594eb37b1dfe285faf478055debc22a"
+      }
+    },
+    {
+      "slug": "visitor-tickets",
+      "baseName": "dbs-visitor-tickets",
+      "description": "Issue incrementing fictional visitor passes with selected gate and group size; prevent capacity overflow and cancel the most recent issuance.",
+      "requiredDOM": [
+        {
+          "id": "summary",
+          "element": "span"
+        },
+        {
+          "id": "tickets",
+          "element": "div"
+        },
+        {
+          "id": "capacity",
+          "element": "p"
+        },
+        {
+          "id": "gate",
+          "element": "select",
+          "options": [
+            {
+              "value": "Blue"
+            },
+            {
+              "value": "Orange"
+            }
+          ]
+        },
+        {
+          "id": "size",
+          "element": "input",
+          "type": "range",
+          "value": "3",
+          "min": "1",
+          "max": "5"
+        },
+        {
+          "id": "issue",
+          "element": "button"
+        },
+        {
+          "id": "undo",
+          "element": "button"
+        },
+        {
+          "id": "export",
+          "element": "button"
+        },
+        {
+          "id": "status",
+          "element": "p",
+          "role": "status"
+        }
+      ],
+      "sourceFiles": {
+        "visitor-tickets/visitor-tickets.js": "a049e8687ca4507ed6a3e2900676c1744e30580bdfa2412aefdb272f14fd3b2a",
+        "visitor-tickets/visitor-tickets.css": "2f4ebef4f5311acb47f775368e9ea17fd615e62885af40f624ddded4a30131c2"
+      }
+    }
+  ],
+  "documentationDefaultPolicy": "Host DOM contracts preserve native elements, IDs and option domains. Festival Postcard uses neutral Guest A documentation-only default. All included models are fictional festivals/geometry/arithmetic; no real navigation, scientific/engineering, medical, food or harmful procedures. Original JS/CSS stay exact. No HTML, artwork, audio or named franchise data are distributed."
+}
