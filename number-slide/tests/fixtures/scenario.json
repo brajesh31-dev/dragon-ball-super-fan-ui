@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "component": "number-slide",
+  "scenario": "Source-specific Number Slide native DOM transitions",
+  "initial": [
+    {
+      "kind": "text",
+      "selector": "#result",
+      "expected": "Move an adjacent tile"
+    },
+    {
+      "kind": "text",
+      "selector": "#summary",
+      "expected": "0 MOVES"
+    },
+    {
+      "kind": "count",
+      "selector": "#grid button",
+      "expected": 16
+    },
+    {
+      "kind": "disabled",
+      "selector": "#undo",
+      "expected": true
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#grid button:nth-child(14)"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "1 MOVES"
+        },
+        {
+          "kind": "text",
+          "selector": "#result",
+          "expected": "Move an adjacent tile"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#grid button:nth-child(15)"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "2 MOVES"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#grid button:nth-child(16)"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#result",
+          "expected": "Solved!"
+        },
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "3 MOVES"
+        },
+        {
+          "kind": "count",
+          "selector": "#grid button:disabled",
+          "expected": 16
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#undo"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "2 MOVES"
+        },
+        {
+          "kind": "text",
+          "selector": "#result",
+          "expected": "Move an adjacent tile"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#reset"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "0 MOVES"
+        },
+        {
+          "kind": "disabled",
+          "selector": "#undo",
+          "expected": true
+        }
+      ]
+    }
+  ]
+}
