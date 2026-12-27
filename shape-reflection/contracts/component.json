@@ -1,0 +1,69 @@
+{
+  "component": "shape-reflection",
+  "baseline": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "package": "@brajesh31-dev/dbs-shape-reflection",
+  "version": "0.1.0",
+  "nativeDOM": true,
+  "exportedMethods": [],
+  "customEvents": [],
+  "controls": {
+    "flip-x": {
+      "tag": "button",
+      "attributes": {}
+    },
+    "flip-y": {
+      "tag": "button",
+      "attributes": {}
+    },
+    "rotate": {
+      "tag": "button",
+      "attributes": {}
+    },
+    "undo": {
+      "tag": "button",
+      "attributes": {}
+    }
+  },
+  "declaredOutputs": {
+    "summary": {
+      "tag": "span",
+      "attributes": {}
+    },
+    "plane": {
+      "tag": "svg",
+      "attributes": {
+        "viewbox": "0 0 280 280"
+      }
+    },
+    "shape": {
+      "tag": "polygon",
+      "attributes": {
+        "fill": "#f8993c",
+        "stroke": "#1c4b8e",
+        "stroke-width": "3"
+      }
+    },
+    "coords": {
+      "tag": "p",
+      "attributes": {
+        "class": "paper"
+      }
+    },
+    "status": {
+      "tag": "p",
+      "attributes": {
+        "role": "status"
+      }
+    }
+  },
+  "nativeHandlers": {
+    "flip-x": "click: negate abstract x",
+    "flip-y": "click: negate abstract y",
+    "rotate": "click: toy 90-degree coordinate transform",
+    "undo": "click: previous coordinate snapshot"
+  },
+  "runtime": "shape-reflection.js",
+  "illustration": "assets/shape-reflection.webp",
+  "illustrationInRuntime": false,
+  "sourceHasAssetInclusiveManifest": true
+}
