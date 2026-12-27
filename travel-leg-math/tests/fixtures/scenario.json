@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "component": "travel-leg-math",
+  "scenario": "Source-specific Travel Leg Math native DOM transitions",
+  "initial": [
+    {
+      "kind": "text",
+      "selector": "#summary",
+      "expected": "57 MODEL UNITS"
+    },
+    {
+      "kind": "text",
+      "selector": "#legs .card:first-child h3",
+      "expected": "Blue planet"
+    },
+    {
+      "kind": "disabled",
+      "selector": "#undo",
+      "expected": true
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#legs .card:first-child button:nth-of-type(2)"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#legs .card:first-child h3",
+          "expected": "Orange moon"
+        },
+        {
+          "kind": "text",
+          "selector": "#legs .card:first-child p",
+          "expected": "9 units \u00b7 cumulative 9"
+        },
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "57 MODEL UNITS"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#undo"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#legs .card:first-child h3",
+          "expected": "Blue planet"
+        },
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "57 MODEL UNITS"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#reset"
+      },
+      "expect": [
+        {
+          "kind": "disabled",
+          "selector": "#undo",
+          "expected": true
+        },
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "57 MODEL UNITS"
+        }
+      ]
+    }
+  ]
+}
