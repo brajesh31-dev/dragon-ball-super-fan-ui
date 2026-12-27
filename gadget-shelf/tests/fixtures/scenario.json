@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "component": "gadget-shelf",
+  "scenario": "Two fictional shelves each max six tokens, total nine conserved. Transfer selected kind if available and destination not full; successful transfer snapshots both maps. Undo restores snapshot. Invalid rejected without new history; previous status may persist after valid redraw. No inventory, machinery or real logistics.",
+  "initial": [
+    {
+      "kind": "text",
+      "selector": "#count",
+      "expected": "9 conserved tokens"
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#display"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#count",
+          "expected": "9 conserved tokens"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#display"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#count",
+          "expected": "9 conserved tokens"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#display"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#status",
+          "expected": "No token available or destination full."
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#undo"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#count",
+          "expected": "9 conserved tokens"
+        }
+      ]
+    }
+  ],
+  "evidence": "source-derived expected values; actual browser verification pending"
+}
