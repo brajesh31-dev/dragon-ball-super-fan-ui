@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "component": "locker-station",
+  "baselineCommit": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "source": {
+    "entry": "index.html",
+    "script": "locker-station.js",
+    "style": "locker-station.css",
+    "art": "assets/locker-station.webp",
+    "sha256": {
+      "index.html": "cc37f16f0294812d291dfbcf4c41445129d4cbd2e2452d4bcfd314097d122f6f",
+      "locker-station.js": "1ae81b00df179d358802f88b241b82d4ec45825efbac0284e940ff1ecc6b635f",
+      "locker-station.css": "7f5e94d32089b4f6076a2df8c3154780b729883c53d80d2cff9f5c2a9fbf40ef",
+      "assets/locker-station.webp": "f700cc522f4e84ee5864876fe5b6a38e50fbd6c5099cba2a889306cd4a23e36d"
+    }
+  },
+  "package": {
+    "name": "@brajesh31-dev/dbs-locker-station",
+    "version": "0.1.0",
+    "sourceVersion": "0.1.0",
+    "plannedCodeVersion": null,
+    "sourceIsIllustrated": true,
+    "codeOnlyCandidate": false,
+    "availability": "held source-only"
+  },
+  "controls": [
+    {
+      "selector": "#name",
+      "domType": "HTMLInputElement",
+      "markupAttributes": {
+        "id": "name",
+        "maxlength": "24"
+      }
+    },
+    {
+      "selector": "#slot",
+      "domType": "HTMLSelectElement",
+      "markupAttributes": {
+        "id": "slot"
+      }
+    },
+    {
+      "selector": "#assign",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "assign"
+      }
+    },
+    {
+      "selector": "#undo",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "undo"
+      }
+    },
+    {
+      "selector": "#lockers",
+      "domType": "HTMLDivElement",
+      "markupAttributes": {
+        "id": "lockers",
+        "class": "lockers"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "selector": "#lockers",
+      "domType": "HTMLDivElement",
+      "markupAttributes": {
+        "id": "lockers",
+        "class": "lockers"
+      }
+    },
+    {
+      "selector": "#summary",
+      "domType": "HTMLSpanElement",
+      "markupAttributes": {
+        "id": "summary"
+      }
+    },
+    {
+      "selector": "#status",
+      "domType": "HTMLParagraphElement",
+      "markupAttributes": {
+        "id": "status",
+        "role": "status"
+      }
+    }
+  ],
+  "customEvents": [],
+  "runtimeExports": [],
+  "state": "Six fictional slots, two initial occupied by fixed named franchise values in JS; Assign trimmed unique name only to empty slot. Release snapshots all slots then clears selected slot. Undo restores prior occupants while preserving later assignments, rejects restore if target conflict or old name already elsewhere; blocked undo retains history, successful pops. Assignment itself not undoable. No actual access, security, booking or personal record. Held source-only."
+}
