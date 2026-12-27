@@ -1,0 +1,65 @@
+{
+  "component": "menu-portion-math",
+  "baseline": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "package": "@brajesh31-dev/dbs-menu-portion-math",
+  "version": "0.1.0",
+  "nativeDOM": true,
+  "exportedMethods": [],
+  "customEvents": [],
+  "controls": {
+    "diners": {
+      "tag": "input",
+      "attributes": {
+        "type": "range",
+        "min": "1",
+        "max": "10",
+        "value": "4"
+      }
+    },
+    "menu": {
+      "tag": "select",
+      "attributes": {},
+      "options": [
+        {
+          "value": "A",
+          "label": "Festival A"
+        },
+        {
+          "value": "B",
+          "label": "Festival B"
+        }
+      ]
+    },
+    "export": {
+      "tag": "button",
+      "attributes": {}
+    }
+  },
+  "declaredOutputs": {
+    "summary": {
+      "tag": "span",
+      "attributes": {}
+    },
+    "portions": {
+      "tag": "div",
+      "attributes": {
+        "class": "cards"
+      }
+    },
+    "status": {
+      "tag": "p",
+      "attributes": {
+        "role": "status"
+      }
+    }
+  },
+  "nativeHandlers": {
+    "diners": "input: multiply fictional paper counts",
+    "menu": "input: choose fixed A/B paper list",
+    "export": "click: local JSON snapshot"
+  },
+  "runtime": "menu-portion-math.js",
+  "illustration": "assets/menu-portion-math.webp",
+  "illustrationInRuntime": false,
+  "sourceHasAssetInclusiveManifest": true
+}
