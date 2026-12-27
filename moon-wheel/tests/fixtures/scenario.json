@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "component": "moon-wheel",
+  "scenario": "Source-specific Moon Wheel native DOM transitions",
+  "initial": [
+    {
+      "kind": "text",
+      "selector": "#illum",
+      "expected": "50.0% \u00b7 First quarter"
+    },
+    {
+      "kind": "count",
+      "selector": "#phases button",
+      "expected": 8
+    },
+    {
+      "kind": "attribute",
+      "selector": "#phases button:nth-child(3)",
+      "name": "aria-pressed",
+      "expected": "true"
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "kind": "fill",
+        "selector": "#phase",
+        "value": "4"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#illum",
+          "expected": "100.0% \u00b7 Full"
+        },
+        {
+          "kind": "attribute",
+          "selector": "#phases button:nth-child(5)",
+          "name": "aria-pressed",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "fill",
+        "selector": "#phase",
+        "value": "8"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#illum",
+          "expected": "0.0% \u00b7 New"
+        },
+        {
+          "kind": "attribute",
+          "selector": "#phases button:first-child",
+          "name": "aria-pressed",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#next"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#illum",
+          "expected": "14.6% \u00b7 Wax crescent"
+        },
+        {
+          "kind": "value",
+          "selector": "#phase",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#reset"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#illum",
+          "expected": "0.0% \u00b7 New"
+        },
+        {
+          "kind": "value",
+          "selector": "#phase",
+          "expected": "0"
+        }
+      ]
+    }
+  ]
+}
