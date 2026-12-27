@@ -1,6 +1,7 @@
 {
   "name": "@brajesh31-dev/dbs-festival-schedule",
   "version": "0.1.0",
+  "private": true,
   "description": "Arrange fictional festival events with chosen start and duration; identify actual overlaps and remove the most recently added event.",
   "license": "MIT",
   "files": [
