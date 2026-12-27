@@ -1,6 +1,7 @@
 {
   "name": "@brajesh31-dev/dbs-festival-checklist",
   "version": "0.1.0",
+  "private": true,
   "description": "Maintain an editable fictional festival setup checklist with categories, completion progress, filtering and JSON export.",
   "license": "MIT",
   "files": [
