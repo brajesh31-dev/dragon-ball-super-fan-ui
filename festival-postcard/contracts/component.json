@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "component": "festival-postcard",
+  "baselineCommit": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "source": {
+    "entry": "index.html",
+    "script": "festival-postcard.js",
+    "style": "festival-postcard.css",
+    "art": "assets/festival-postcard.webp",
+    "sha256": {
+      "index.html": "3bf083013abcf3562e0c75593ef2f2a805c9a5289d8d8d6e2f00242e4e151ecc",
+      "festival-postcard.js": "e246c24db80c65fb6cc9b47eb83b7b5aca97cfe34d25996641f4f351b0ad96f5",
+      "festival-postcard.css": "5bf0b5a40960d86c4604cadb73735600e4eb4c8bba143c19ccd01cf339ffad8c",
+      "assets/festival-postcard.webp": "054b20f4652ed56b91c934136af1334153a031ae828dcb379ea0c273619cf179"
+    }
+  },
+  "package": {
+    "name": "@brajesh31-dev/dbs-festival-postcard",
+    "version": "0.1.0",
+    "sourceVersion": "0.1.0",
+    "plannedCodeVersion": "0.1.0",
+    "sourceIsIllustrated": true,
+    "codeOnlyCandidate": true,
+    "availability": "conditional, not verified v0.1.0 publication"
+  },
+  "controls": [
+    {
+      "selector": "#event",
+      "domType": "HTMLInputElement",
+      "markupAttributes": {
+        "id": "event",
+        "maxlength": "20"
+      }
+    },
+    {
+      "selector": "#name",
+      "domType": "HTMLInputElement",
+      "markupAttributes": {
+        "id": "name",
+        "maxlength": "20"
+      }
+    },
+    {
+      "selector": "#day",
+      "domType": "HTMLInputElement",
+      "markupAttributes": {
+        "id": "day",
+        "type": "date"
+      }
+    },
+    {
+      "selector": "#color",
+      "domType": "HTMLSelectElement",
+      "markupAttributes": {
+        "id": "color"
+      }
+    },
+    {
+      "selector": "#export",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "export"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "selector": "#postcard",
+      "domType": "SVGSVGElement",
+      "markupAttributes": {
+        "id": "postcard",
+        "xmlns": "http://www.w3.org/2000/svg",
+        "viewbox": "0 0 340 220"
+      }
+    },
+    {
+      "selector": "#title",
+      "domType": "SVGTextElement",
+      "markupAttributes": {
+        "id": "title",
+        "x": "25",
+        "y": "70",
+        "fill": "white",
+        "font-size": "23",
+        "font-weight": "bold"
+      }
+    },
+    {
+      "selector": "#guest",
+      "domType": "SVGTextElement",
+      "markupAttributes": {
+        "id": "guest",
+        "x": "25",
+        "y": "155",
+        "fill": "#153f81",
+        "font-size": "18"
+      }
+    },
+    {
+      "selector": "#date",
+      "domType": "SVGTextElement",
+      "markupAttributes": {
+        "id": "date",
+        "x": "25",
+        "y": "120",
+        "fill": "#153f81",
+        "font-size": "20"
+      }
+    },
+    {
+      "selector": "#accent",
+      "domType": "SVGRectElement",
+      "markupAttributes": {
+        "id": "accent",
+        "x": "10",
+        "y": "10",
+        "width": "320",
+        "height": "70",
+        "rx": "8",
+        "fill": "#176bc9"
+      }
+    },
+    {
+      "selector": "#summary",
+      "domType": "HTMLSpanElement",
+      "markupAttributes": {
+        "id": "summary"
+      }
+    }
+  ],
+  "customEvents": [],
+  "runtimeExports": [],
+  "state": "Event, guest, date and accent values mirror literal text or SVG fill; summary always FICTIONAL INVITATION even if empty fields. Export local festival-postcard.svg is current DOM SVG outerHTML, not sending invitations or source WebP. Existing branded guest default is in source HTML, not exact generic JS/CSS; excluded from new package."
+}
