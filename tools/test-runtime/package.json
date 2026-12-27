@@ -1,0 +1,9 @@
+{
+  "name": "dragon-ball-super-fan-ui-test-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Version-locked development-only browser test runtime",
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}
