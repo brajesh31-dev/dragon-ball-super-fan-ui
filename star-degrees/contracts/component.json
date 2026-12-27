@@ -1,0 +1,60 @@
+{
+  "component": "star-degrees",
+  "baseline": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "package": "@brajesh31-dev/dbs-star-degrees",
+  "version": "0.1.0",
+  "nativeDOM": true,
+  "exportedMethods": [],
+  "customEvents": [],
+  "controls": {
+    "reset": {
+      "tag": "button",
+      "attributes": {}
+    }
+  },
+  "declaredOutputs": {
+    "summary": {
+      "tag": "span",
+      "attributes": {}
+    },
+    "sky": {
+      "tag": "svg",
+      "attributes": {
+        "viewbox": "0 0 320 240"
+      }
+    },
+    "links": {
+      "tag": "g",
+      "attributes": {}
+    },
+    "stars": {
+      "tag": "g",
+      "attributes": {}
+    },
+    "degrees": {
+      "tag": "div",
+      "attributes": {
+        "class": "paper"
+      }
+    },
+    "choices": {
+      "tag": "div",
+      "attributes": {
+        "class": "actions"
+      }
+    },
+    "status": {
+      "tag": "p",
+      "attributes": {
+        "role": "status"
+      }
+    }
+  },
+  "nativeHandlers": {
+    "reset": "click: clear selected edges"
+  },
+  "runtime": "star-degrees.js",
+  "illustration": "assets/star-degrees.webp",
+  "illustrationInRuntime": false,
+  "sourceHasAssetInclusiveManifest": true
+}
