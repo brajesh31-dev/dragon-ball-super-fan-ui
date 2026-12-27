@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "component": "food-token-wallet",
+  "scenario": "Fictional budget 15 points, repeated selection allowed. Buttons disable if next cost exceeds budget; used sum and balance derived from selection list. Undo removes latest selection; Restore wallet clears. No payment, dietary choice, purchase or food service.",
+  "initial": [
+    {
+      "kind": "text",
+      "selector": "#summary",
+      "expected": "0/15 USED"
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "kind": "named",
+        "name": "Select Noodle card"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#balance",
+          "expected": "10 points left"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "named",
+        "name": "Select Noodle card"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#balance",
+          "expected": "5 points left"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "named",
+        "name": "Select Noodle card"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#balance",
+          "expected": "0 points left"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#undo"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#balance",
+          "expected": "5 points left"
+        }
+      ]
+    }
+  ],
+  "evidence": "source-derived expected values; actual browser verification pending"
+}
