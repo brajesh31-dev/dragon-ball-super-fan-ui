@@ -1,6 +1,7 @@
 {
   "name": "@brajesh31-dev/dbs-number-slide",
   "version": "0.1.0",
+  "private": true,
   "description": "Slide a numbered tile into the empty neighbor to solve a preset 4\u00d74 puzzle, with move count and reversible history.",
   "license": "MIT",
   "files": [
