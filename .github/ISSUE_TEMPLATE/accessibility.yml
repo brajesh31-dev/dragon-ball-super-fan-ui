@@ -1,0 +1,24 @@
+
+name: Accessibility barrier
+description: Report a real keyboard, focus, contrast or announcement problem.
+title: "[Accessibility]: "
+body:
+  - type: input
+    id: chapter
+    attributes:
+      label: Chapter and exact source revision
+    validations:
+      required: true
+  - type: textarea
+    id: interaction
+    attributes:
+      label: Reproducible keyboard or assistive-technology behavior
+      description: Expected and observed state using fictional input only.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Browser, viewport, zoom, motion preference and assistive technology if used
+    validations:
+      required: true
