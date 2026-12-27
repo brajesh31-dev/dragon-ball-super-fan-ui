@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "component": "festival-checklist",
+  "baselineCommit": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "source": {
+    "entry": "index.html",
+    "script": "festival-checklist.js",
+    "style": "festival-checklist.css",
+    "art": "assets/festival-checklist.webp",
+    "sha256": {
+      "index.html": "25de9027c6c0aa0556ae9cfc8eaf57d935893531aeb01c15fe0b9a75f2e4f19f",
+      "festival-checklist.js": "4add7953d378b6a7b5564faf0fe5e99bb1ad7927094c271fad82535408e06216",
+      "festival-checklist.css": "e44b2f22125fa785436ca7eab8b0f83e55a96a30457529785f56b4a2be2e010e",
+      "assets/festival-checklist.webp": "03bb2a1f63d918e66a89eeeaea93041925d5aac8d985df49f7428faa6dbabb85"
+    }
+  },
+  "package": {
+    "name": "@brajesh31-dev/dbs-festival-checklist",
+    "version": "0.1.0",
+    "sourceVersion": "0.1.0",
+    "plannedCodeVersion": "0.1.0",
+    "sourceIsIllustrated": true,
+    "codeOnlyCandidate": true,
+    "availability": "conditional, not verified v0.1.0 publication"
+  },
+  "controls": [
+    {
+      "selector": "#task",
+      "domType": "HTMLInputElement",
+      "markupAttributes": {
+        "id": "task",
+        "maxlength": "40"
+      }
+    },
+    {
+      "selector": "#add",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "add"
+      }
+    },
+    {
+      "selector": "#todo",
+      "domType": "HTMLInputElement",
+      "markupAttributes": {
+        "id": "todo",
+        "type": "checkbox"
+      }
+    },
+    {
+      "selector": "#clear",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "clear"
+      }
+    },
+    {
+      "selector": "#save",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "save"
+      }
+    },
+    {
+      "selector": "#list",
+      "domType": "HTMLDivElement",
+      "markupAttributes": {
+        "id": "list",
+        "class": "cards"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "selector": "#list",
+      "domType": "HTMLDivElement",
+      "markupAttributes": {
+        "id": "list",
+        "class": "cards"
+      }
+    },
+    {
+      "selector": "#progress",
+      "domType": "HTMLProgressElement",
+      "markupAttributes": {
+        "id": "progress",
+        "max": "1"
+      }
+    },
+    {
+      "selector": "#progress-text",
+      "domType": "HTMLParagraphElement",
+      "markupAttributes": {
+        "id": "progress-text",
+        "class": "paper"
+      }
+    },
+    {
+      "selector": "#summary",
+      "domType": "HTMLSpanElement",
+      "markupAttributes": {
+        "id": "summary"
+      }
+    }
+  ],
+  "customEvents": [],
+  "runtimeExports": [],
+  "state": "Starts with two tasks, one complete. Add trims nonempty text and appends incomplete task; duplicates allowed, input remains. Incomplete only filters display but progress and exported array use all records. Clear completion resets done flags not tasks or filter. Export festival-tasks.json array of name/done records."
+}
