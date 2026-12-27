@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "component": "star-degrees",
+  "scenario": "Source-specific Star Degrees native DOM transitions",
+  "initial": [
+    {
+      "kind": "text",
+      "selector": "#summary",
+      "expected": "0 LINKS"
+    },
+    {
+      "kind": "text",
+      "selector": "#degrees",
+      "expected": "A: 0 \u00b7 B: 0 \u00b7 C: 0 \u00b7 D: 0 \u00b7 E: 0"
+    },
+    {
+      "kind": "count",
+      "selector": "#choices button",
+      "expected": 7
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#choices button:first-child"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "1 LINKS"
+        },
+        {
+          "kind": "text",
+          "selector": "#degrees",
+          "expected": "A: 1 \u00b7 B: 1 \u00b7 C: 0 \u00b7 D: 0 \u00b7 E: 0"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#choices button:nth-child(2)"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "2 LINKS"
+        },
+        {
+          "kind": "text",
+          "selector": "#degrees",
+          "expected": "A: 1 \u00b7 B: 2 \u00b7 C: 1 \u00b7 D: 0 \u00b7 E: 0"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#choices button:first-child"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "1 LINKS"
+        },
+        {
+          "kind": "text",
+          "selector": "#degrees",
+          "expected": "A: 0 \u00b7 B: 1 \u00b7 C: 1 \u00b7 D: 0 \u00b7 E: 0"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#reset"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "0 LINKS"
+        },
+        {
+          "kind": "count",
+          "selector": "#links line",
+          "expected": 0
+        }
+      ]
+    }
+  ]
+}
