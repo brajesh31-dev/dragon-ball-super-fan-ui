@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "component": "festival-checklist",
+  "scenario": "Starts with two tasks, one complete. Add trims nonempty text and appends incomplete task; duplicates allowed, input remains. Incomplete only filters display but progress and exported array use all records. Clear completion resets done flags not tasks or filter. Export festival-tasks.json array of name/done records.",
+  "initial": [
+    {
+      "kind": "text",
+      "selector": "#progress-text",
+      "expected": "1/2 complete"
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#add"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#progress-text",
+          "expected": "1/3 complete"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#clear"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#progress-text",
+          "expected": "0/3 complete"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#todo"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#progress-text",
+          "expected": "0/3 complete"
+        }
+      ]
+    }
+  ],
+  "evidence": "source-derived expected values; actual browser verification pending"
+}
