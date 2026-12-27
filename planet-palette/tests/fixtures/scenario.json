@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "component": "planet-palette",
+  "scenario": "Source-specific Planet Palette native DOM transitions",
+  "initial": [
+    {
+      "kind": "text",
+      "selector": "#value",
+      "expected": "210\u00b0 / 30\u00b0 \u00b7 80% saturation \u00b7 50% lightness"
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#swap"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#value",
+          "expected": "30\u00b0 / 210\u00b0 \u00b7 80% saturation \u00b7 50% lightness"
+        },
+        {
+          "kind": "value",
+          "selector": "#hue",
+          "expected": "30"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "fill",
+        "selector": "#sat",
+        "value": "40"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#value",
+          "expected": "30\u00b0 / 210\u00b0 \u00b7 40% saturation \u00b7 50% lightness"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "fill",
+        "selector": "#light",
+        "value": "70"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#value",
+          "expected": "30\u00b0 / 210\u00b0 \u00b7 40% saturation \u00b7 70% lightness"
+        }
+      ]
+    }
+  ]
+}
