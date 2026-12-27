@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "component": "fountain-pattern",
+  "scenario": "Pair count 1–6 produces two symmetric decorative paths per pair. Height/color adjust path geometry and stroke; summary reports total arcs twice pair count. Export current SVG as fountain.svg, not real hydraulic/engineering design or source artwork.",
+  "initial": [
+    {
+      "kind": "text",
+      "selector": "#summary",
+      "expected": "6 DECORATIVE ARCS"
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "kind": "fill",
+        "selector": "#pairs",
+        "value": "4"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "8 DECORATIVE ARCS"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "fill",
+        "selector": "#height",
+        "value": "100"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "8 DECORATIVE ARCS"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "fill",
+        "selector": "#pairs",
+        "value": "1"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "2 DECORATIVE ARCS"
+        }
+      ]
+    }
+  ],
+  "evidence": "source-derived expected values; actual browser verification pending"
+}
