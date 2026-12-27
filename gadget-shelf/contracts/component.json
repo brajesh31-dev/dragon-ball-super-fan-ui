@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "component": "gadget-shelf",
+  "baselineCommit": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "source": {
+    "entry": "index.html",
+    "script": "gadget-shelf.js",
+    "style": "gadget-shelf.css",
+    "art": "assets/gadget-shelf.webp",
+    "sha256": {
+      "index.html": "f043ee5c6185d6dfac650811103b0a65e66cfc3d83295a35d7f9ec71784b9cf8",
+      "gadget-shelf.js": "78c310887b2382f0a73eccb34bea8573a8b70a379a20e64ccf0dd1653bba3066",
+      "gadget-shelf.css": "aeba61304ca0b91aac2d12cfd52a0a1ae2376c89e3a3147be419bb8f3e0c1bb0",
+      "assets/gadget-shelf.webp": "20ebcffd5c87ae8a35889dc782b9a4496765f18870b439ca89b98a7aaf572301"
+    }
+  },
+  "package": {
+    "name": "@brajesh31-dev/dbs-gadget-shelf",
+    "version": "0.1.0",
+    "sourceVersion": "0.1.0",
+    "plannedCodeVersion": "0.1.0",
+    "sourceIsIllustrated": true,
+    "codeOnlyCandidate": true,
+    "availability": "conditional, not verified v0.1.0 publication"
+  },
+  "controls": [
+    {
+      "selector": "#kind",
+      "domType": "HTMLSelectElement",
+      "markupAttributes": {
+        "id": "kind"
+      }
+    },
+    {
+      "selector": "#display",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "display"
+      }
+    },
+    {
+      "selector": "#storage",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "storage"
+      }
+    },
+    {
+      "selector": "#undo",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "undo"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "selector": "#shelves",
+      "domType": "HTMLDivElement",
+      "markupAttributes": {
+        "id": "shelves",
+        "class": "shelves"
+      }
+    },
+    {
+      "selector": "#count",
+      "domType": "HTMLParagraphElement",
+      "markupAttributes": {
+        "id": "count",
+        "class": "paper"
+      }
+    },
+    {
+      "selector": "#summary",
+      "domType": "HTMLSpanElement",
+      "markupAttributes": {
+        "id": "summary"
+      }
+    },
+    {
+      "selector": "#status",
+      "domType": "HTMLParagraphElement",
+      "markupAttributes": {
+        "id": "status",
+        "role": "status"
+      }
+    }
+  ],
+  "customEvents": [],
+  "runtimeExports": [],
+  "state": "Two fictional shelves each max six tokens, total nine conserved. Transfer selected kind if available and destination not full; successful transfer snapshots both maps. Undo restores snapshot. Invalid rejected without new history; previous status may persist after valid redraw. No inventory, machinery or real logistics."
+}
