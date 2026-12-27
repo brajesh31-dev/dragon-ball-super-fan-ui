@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "component": "food-token-wallet",
+  "baselineCommit": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "source": {
+    "entry": "index.html",
+    "script": "food-token-wallet.js",
+    "style": "food-token-wallet.css",
+    "art": "assets/food-token-wallet.webp",
+    "sha256": {
+      "index.html": "07a0f36940da9b0a24d7255c76218199d72c35840fd54235028ce489dd20769c",
+      "food-token-wallet.js": "35f113d055a32cc242c713af991f345a9b1295954c6d7adb223c472d7ab70c51",
+      "food-token-wallet.css": "0c29087d210818b1ea3aa1c55248806e55e36b514321a6ac58b397a8714e7069",
+      "assets/food-token-wallet.webp": "5b1071a74d512c34d553a2d50d396f55a9ca0b95566626af8c172efbf871c08a"
+    }
+  },
+  "package": {
+    "name": "@brajesh31-dev/dbs-food-token-wallet",
+    "version": "0.1.0",
+    "sourceVersion": "0.1.0",
+    "plannedCodeVersion": "0.1.0",
+    "sourceIsIllustrated": true,
+    "codeOnlyCandidate": true,
+    "availability": "conditional, not verified v0.1.0 publication"
+  },
+  "controls": [
+    {
+      "selector": "#menu",
+      "domType": "HTMLDivElement",
+      "markupAttributes": {
+        "id": "menu",
+        "class": "cards"
+      }
+    },
+    {
+      "selector": "#undo",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "undo"
+      }
+    },
+    {
+      "selector": "#reset",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "reset"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "selector": "#menu",
+      "domType": "HTMLDivElement",
+      "markupAttributes": {
+        "id": "menu",
+        "class": "cards"
+      }
+    },
+    {
+      "selector": "#balance",
+      "domType": "HTMLParagraphElement",
+      "markupAttributes": {
+        "class": "display",
+        "id": "balance"
+      }
+    },
+    {
+      "selector": "#summary",
+      "domType": "HTMLSpanElement",
+      "markupAttributes": {
+        "id": "summary"
+      }
+    }
+  ],
+  "customEvents": [],
+  "runtimeExports": [],
+  "state": "Fictional budget 15 points, repeated selection allowed. Buttons disable if next cost exceeds budget; used sum and balance derived from selection list. Undo removes latest selection; Restore wallet clears. No payment, dietary choice, purchase or food service."
+}
