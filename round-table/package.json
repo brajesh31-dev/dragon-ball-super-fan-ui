@@ -1,6 +1,7 @@
 {
   "name": "@brajesh31-dev/dbs-round-table",
   "version": "0.1.0",
+  "private": true,
   "description": "Arrange fictional dining guest tokens around six circular seats, rotate the complete table, and prevent duplicate assignments.",
   "license": "MIT",
   "files": [
