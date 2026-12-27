@@ -1,0 +1,93 @@
+name: Publish verified Dragon Ball Super original-code previews
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        required: true
+        type: string
+        description: Exact verified main commit SHA
+permissions:
+  contents: read
+concurrency:
+  group: dragon-ball-code-only-publish
+  cancel-in-progress: false
+jobs:
+  inventory:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      packages: ${{ steps.inventory.outputs.packages }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Require all exact main verification gates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$EXPECTED_SHA" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          for workflow in gallery.yml packages.yml premium-source-checks.yml; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$EXPECTED_SHA&status=completed&per_page=20" | jq -e --arg sha "$EXPECTED_SHA" 'any(.workflow_runs[]; .head_sha==$sha and .conclusion=="success")'
+          done
+      - id: inventory
+        run: |
+          node -e 'const a=require("./tools/source-audit.json");const p=a.eligible.map(x=>({base:x.baseName,slug:x.slug}));if(p.length!==22||p.some(x=>!/^dbs-[a-z0-9-]+$/.test(x.base)||!/^[a-z0-9-]+$/.test(x.slug)))throw Error("Invalid reviewed roster");p.push({base:a.umbrellaBaseName,slug:"umbrella"});console.log("packages="+JSON.stringify(p));' >> "$GITHUB_OUTPUT"
+  publish:
+    needs: inventory
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      packages: write
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        item: ${{ fromJSON(needs.inventory.outputs.packages) }}
+    env:
+      BASE: ${{ matrix.item.base }}
+      SLUG: ${{ matrix.item.slug }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build exact archive and checksum release evidence
+        run: |
+          set -euo pipefail
+          node tools/build-dragon-ball-code-packages.mjs --source . --output "$RUNNER_TEMP/dragon-ball"
+          dir="$RUNNER_TEMP/dragon-ball/github/brajesh31-dev"
+          file="brajesh31-dev-$BASE-0.1.0"
+          mkdir "$RUNNER_TEMP/release"
+          cp "$dir/archives/$file.tgz" "$RUNNER_TEMP/release"
+          node -e 'const fs=require("fs"),e=require(process.argv[1]);e.releaseSourceCommit=process.env.GITHUB_SHA;fs.writeFileSync(process.argv[2],JSON.stringify(e,null,2)+"\n")' "$dir/evidence/$file.json" "$RUNNER_TEMP/release/evidence.json"
+          (cd "$RUNNER_TEMP/release"; sha256sum "$file.tgz" > sha256.txt; sha256sum -c sha256.txt)
+          echo "ARCHIVE=$RUNNER_TEMP/release/$file.tgz" >> "$GITHUB_ENV"
+          echo "EVIDENCE=$RUNNER_TEMP/release/evidence.json" >> "$GITHUB_ENV"
+          echo "CHECKSUM=$RUNNER_TEMP/release/sha256.txt" >> "$GITHUB_ENV"
+      - name: Publish only to GitHub Packages
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' '@brajesh31-dev:registry=https://npm.pkg.github.com' '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' > "$RUNNER_TEMP/github.npmrc"
+          npm --userconfig "$RUNNER_TEMP/github.npmrc" publish "$ARCHIVE" --registry=https://npm.pkg.github.com --access public --ignore-scripts --tag preview
+      - name: Create original-code preview release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ "$SLUG" = umbrella ]; then
+            tag=v0.1.0; title='Dragon Ball Super Fan UI v0.1.0 — Original-code Umbrella Preview'
+          else
+            tag="$SLUG-v0.1.0"
+            name="$(node -e 'console.log(process.env.SLUG.split("-").map(x=>x[0].toUpperCase()+x.slice(1)).join(" "))')"
+            title="$name — Dragon Ball Super UI v0.1.0 (Component Preview)"
+          fi
+          gh release create "$tag" "$ARCHIVE" "$EVIDENCE" "$CHECKSUM" --target "$GITHUB_SHA" --prerelease --title "$title" --notes 'Original audited MIT-licensed JS/CSS code only, with exact source and archive evidence. Independent runtime requires matching consumer-owned standalone DOM. Excludes all artwork, HTML, fan IP. No public npm submission.'
