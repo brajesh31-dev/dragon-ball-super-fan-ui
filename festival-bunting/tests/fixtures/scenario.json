@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "component": "festival-bunting",
+  "scenario": "Repeat 3–10, Point/Swallowtail shape and first-color selector rebuild one SVG path per flag. Alternating flags use fixed cyan; first color applies even index only. Export saves existing SVG outerHTML as festival-bunting.svg, not source illustration. No physical production specification.",
+  "initial": [
+    {
+      "kind": "text",
+      "selector": "#summary",
+      "expected": "6 FLAGS"
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "kind": "fill",
+        "selector": "#repeat",
+        "value": "8"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "8 FLAGS"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "select",
+        "selector": "#shape",
+        "value": "Swallowtail"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "8 FLAGS"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "fill",
+        "selector": "#repeat",
+        "value": "3"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "3 FLAGS"
+        }
+      ]
+    }
+  ],
+  "evidence": "source-derived expected values; actual browser verification pending"
+}
