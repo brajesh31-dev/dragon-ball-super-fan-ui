@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "component": "menu-portion-math",
+  "scenario": "Source-specific Menu Portion Math native DOM transitions",
+  "initial": [
+    {
+      "kind": "text",
+      "selector": "#summary",
+      "expected": "4 MODEL DINERS"
+    },
+    {
+      "kind": "text",
+      "selector": "#portions .card:first-child",
+      "expected": "Paper rice cards \u00b7 8"
+    },
+    {
+      "kind": "count",
+      "selector": "#portions .card",
+      "expected": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "kind": "fill",
+        "selector": "#diners",
+        "value": "5"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "5 MODEL DINERS"
+        },
+        {
+          "kind": "text",
+          "selector": "#portions .card:first-child",
+          "expected": "Paper rice cards \u00b7 10"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "select",
+        "selector": "#menu",
+        "value": "B"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#portions .card:first-child",
+          "expected": "Paper noodle cards \u00b7 15"
+        },
+        {
+          "kind": "text",
+          "selector": "#portions .card:last-child",
+          "expected": "Paper drink cards \u00b7 10"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "fill",
+        "selector": "#diners",
+        "value": "2"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "2 MODEL DINERS"
+        },
+        {
+          "kind": "text",
+          "selector": "#portions .card:first-child",
+          "expected": "Paper noodle cards \u00b7 6"
+        }
+      ]
+    }
+  ]
+}
