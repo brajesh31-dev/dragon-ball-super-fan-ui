@@ -1,6 +1,7 @@
 {
   "name": "@brajesh31-dev/dbs-shape-reflection",
   "version": "0.1.0",
+  "private": true,
   "description": "Reflect a colored geometric shape across horizontal or vertical axes and rotate it by 90 degrees; inspect transformed point coordinates.",
   "license": "MIT",
   "files": [
