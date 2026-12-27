@@ -1,6 +1,7 @@
 {
   "name": "@brajesh31-dev/dbs-visitor-tickets",
   "version": "0.1.0",
+  "private": true,
   "description": "Issue incrementing fictional visitor passes with selected gate and group size; prevent capacity overflow and cancel the most recent issuance.",
   "license": "MIT",
   "files": [
