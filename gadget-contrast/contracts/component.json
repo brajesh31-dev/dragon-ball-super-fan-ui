@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "component": "gadget-contrast",
+  "baselineCommit": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "source": {
+    "entry": "index.html",
+    "script": "gadget-contrast.js",
+    "style": "gadget-contrast.css",
+    "art": "assets/gadget-contrast.webp",
+    "sha256": {
+      "index.html": "b40d3bd988f175d00c2cbeb50c7d55d79596967a8753d60a46d1f4329d45de2d",
+      "gadget-contrast.js": "3b8ddc32175be04c550651f27b8e9d84f67cd072d1bb71e013633583a62b4418",
+      "gadget-contrast.css": "7ce727ff88ec335ea67203fe77e1354629a7f180286f843181f41cfeb601bc27",
+      "assets/gadget-contrast.webp": "bd9962a4262b35c88946cc412f55ce6d5fa0bb5609c73674389a7d27c50d6e35"
+    }
+  },
+  "package": {
+    "name": "@brajesh31-dev/dbs-gadget-contrast",
+    "version": "0.1.0",
+    "sourceVersion": "0.1.0",
+    "plannedCodeVersion": "0.1.0",
+    "sourceIsIllustrated": true,
+    "codeOnlyCandidate": true,
+    "availability": "conditional, not verified v0.1.0 publication"
+  },
+  "controls": [
+    {
+      "selector": "#case",
+      "domType": "HTMLInputElement",
+      "markupAttributes": {
+        "id": "case",
+        "type": "color"
+      }
+    },
+    {
+      "selector": "#label",
+      "domType": "HTMLInputElement",
+      "markupAttributes": {
+        "id": "label",
+        "type": "color"
+      }
+    },
+    {
+      "selector": "#bw",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "bw"
+      }
+    },
+    {
+      "selector": "#swap",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "swap"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "selector": "#gadget",
+      "domType": "HTMLDivElement",
+      "markupAttributes": {
+        "id": "gadget",
+        "class": "gadget"
+      }
+    },
+    {
+      "selector": "#screen",
+      "domType": "HTMLSpanElement",
+      "markupAttributes": {
+        "id": "screen"
+      }
+    },
+    {
+      "selector": "#ratio",
+      "domType": "HTMLParagraphElement",
+      "markupAttributes": {
+        "id": "ratio",
+        "class": "display"
+      }
+    },
+    {
+      "selector": "#summary",
+      "domType": "HTMLSpanElement",
+      "markupAttributes": {
+        "id": "summary"
+      }
+    }
+  ],
+  "customEvents": [],
+  "runtimeExports": [],
+  "state": "Native two colors, sRGB relative luminance formula and ratio rendered to two decimals. Black and white sets 21:1; Swap exchanges colors while ratio invariant. Summary checks raw ratio>=4.5, not rounded display; only simple normal-text threshold, not full accessibility or WCAG certification."
+}
