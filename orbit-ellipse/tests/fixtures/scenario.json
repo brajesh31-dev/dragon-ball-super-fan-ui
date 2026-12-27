@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "component": "orbit-ellipse",
+  "scenario": "Source-specific Orbit Ellipse native DOM transitions",
+  "initial": [
+    {
+      "kind": "text",
+      "selector": "#summary",
+      "expected": "0\u00b0"
+    },
+    {
+      "kind": "text",
+      "selector": "#coords",
+      "expected": "120.0, 0.0 model coordinates"
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "kind": "fill",
+        "selector": "#radius",
+        "value": "50"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "0\u00b0"
+        },
+        {
+          "kind": "attribute",
+          "selector": "#track",
+          "name": "ry",
+          "expected": "50"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#quarter"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "90\u00b0"
+        },
+        {
+          "kind": "text",
+          "selector": "#coords",
+          "expected": "0.0, 50.0 model coordinates"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "fill",
+        "selector": "#angle",
+        "value": "0"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "0\u00b0"
+        },
+        {
+          "kind": "text",
+          "selector": "#coords",
+          "expected": "120.0, 0.0 model coordinates"
+        }
+      ]
+    }
+  ]
+}
