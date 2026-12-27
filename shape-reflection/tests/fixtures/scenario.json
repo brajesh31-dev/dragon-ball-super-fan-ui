@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "component": "shape-reflection",
+  "scenario": "Source-specific Shape Reflection native DOM transitions",
+  "initial": [
+    {
+      "kind": "text",
+      "selector": "#coords",
+      "expected": "(30, 50) \u00b7 (80, 20) \u00b7 (55, -30)"
+    },
+    {
+      "kind": "disabled",
+      "selector": "#undo",
+      "expected": true
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#flip-x"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#coords",
+          "expected": "(-30, 50) \u00b7 (-80, 20) \u00b7 (-55, -30)"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#flip-y"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#coords",
+          "expected": "(-30, -50) \u00b7 (-80, -20) \u00b7 (-55, 30)"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#undo"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#coords",
+          "expected": "(-30, 50) \u00b7 (-80, 20) \u00b7 (-55, -30)"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#undo"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#coords",
+          "expected": "(30, 50) \u00b7 (80, 20) \u00b7 (55, -30)"
+        },
+        {
+          "kind": "disabled",
+          "selector": "#undo",
+          "expected": true
+        }
+      ]
+    }
+  ]
+}
