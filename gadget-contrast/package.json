@@ -1,6 +1,7 @@
 {
   "name": "@brajesh31-dev/dbs-gadget-contrast",
   "version": "0.1.0",
+  "private": true,
   "description": "Change a decorative household gadget casing and label color; calculate actual WCAG contrast ratio on a live vector display.",
   "license": "MIT",
   "files": [
