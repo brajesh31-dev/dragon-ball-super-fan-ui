@@ -1,0 +1,89 @@
+{
+  "component": "planet-palette",
+  "baseline": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "package": "@brajesh31-dev/dbs-planet-palette",
+  "version": "0.1.0",
+  "nativeDOM": true,
+  "exportedMethods": [],
+  "customEvents": [],
+  "controls": {
+    "hue": {
+      "tag": "input",
+      "attributes": {
+        "type": "range",
+        "min": "0",
+        "max": "359",
+        "value": "210"
+      }
+    },
+    "sat": {
+      "tag": "input",
+      "attributes": {
+        "type": "range",
+        "min": "0",
+        "max": "100",
+        "value": "80"
+      }
+    },
+    "light": {
+      "tag": "input",
+      "attributes": {
+        "type": "range",
+        "min": "10",
+        "max": "90",
+        "value": "50"
+      }
+    },
+    "swap": {
+      "tag": "button",
+      "attributes": {}
+    },
+    "save": {
+      "tag": "button",
+      "attributes": {}
+    }
+  },
+  "declaredOutputs": {
+    "summary": {
+      "tag": "span",
+      "attributes": {}
+    },
+    "swatches": {
+      "tag": "div",
+      "attributes": {
+        "class": "swatches"
+      }
+    },
+    "primary": {
+      "tag": "div",
+      "attributes": {}
+    },
+    "opposite": {
+      "tag": "div",
+      "attributes": {}
+    },
+    "value": {
+      "tag": "p",
+      "attributes": {
+        "class": "paper"
+      }
+    },
+    "status": {
+      "tag": "p",
+      "attributes": {
+        "role": "status"
+      }
+    }
+  },
+  "nativeHandlers": {
+    "hue": "input: set base HSL hue",
+    "sat": "input: shared saturation",
+    "light": "input: shared lightness",
+    "swap": "click: add180 modulo360",
+    "save": "click: local JSON snapshot"
+  },
+  "runtime": "planet-palette.js",
+  "illustration": "assets/planet-palette.webp",
+  "illustrationInRuntime": false,
+  "sourceHasAssetInclusiveManifest": true
+}
