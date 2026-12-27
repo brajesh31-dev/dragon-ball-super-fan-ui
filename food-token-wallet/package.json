@@ -1,6 +1,7 @@
 {
   "name": "@brajesh31-dev/dbs-food-token-wallet",
   "version": "0.1.0",
+  "private": true,
   "description": "Allocate pretend festival food points among decorative menu cards with exact costs, remaining balance and undo; no purchases.",
   "license": "MIT",
   "files": [
