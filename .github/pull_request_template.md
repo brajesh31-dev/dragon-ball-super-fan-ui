@@ -39,3 +39,11 @@ The existing verification commands and setup are in [CONTRIBUTING.md](https://gi
 
 <!-- For a change affecting the deployed gallery, after authorized integration confirm the actual Actions outcome and deployed revision. Do not mark a pending deployment or registry operation complete. -->
 
+
+## Strict candidate context (if applicable)
+
+- [ ] Historical local neutral cosmic-festival-* stage is not the new strict artifact and remains unsubmitted.
+- [ ] Exclude three named-runtime holds; no HTML, art/neutral replacement, examples, named source data, source-side types or media in strict payload.
+- [ ] Exact source byte/allowlist/export check, archive digest and actual installed JS/CSS response paths reported.
+- [ ] Public npm staging deferred; source, offline, installed browser, Pages and registry/release results distinguished.
+- [ ] Fictional benign models only: no real food, medical, scientific, engineering, navigation, purchases, combat or hazardous guidance.
