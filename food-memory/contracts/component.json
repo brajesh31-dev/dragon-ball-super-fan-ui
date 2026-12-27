@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "component": "food-memory",
+  "baselineCommit": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "source": {
+    "entry": "index.html",
+    "script": "food-memory.js",
+    "style": "food-memory.css",
+    "art": "assets/food-memory.webp",
+    "sha256": {
+      "index.html": "13e8c1acd4506c5c24af008642b0e92baa4e7f56fcd8bc0e5053a58be35106af",
+      "food-memory.js": "3c71096997ec4524b711e48b258b2476b45816941379ae4718f51223940322f9",
+      "food-memory.css": "dab7dac42b87932aef711aa86112227a01860866d973bc85675af82b2dc23096",
+      "assets/food-memory.webp": "1bba04933059e440c07542269bea741239a15753ef2e07f26c3d4415223b365a"
+    }
+  },
+  "package": {
+    "name": "@brajesh31-dev/dbs-food-memory",
+    "version": "0.1.0",
+    "sourceVersion": "0.1.0",
+    "plannedCodeVersion": "0.1.0",
+    "sourceIsIllustrated": true,
+    "codeOnlyCandidate": true,
+    "availability": "conditional, not verified v0.1.0 publication"
+  },
+  "controls": [
+    {
+      "selector": "#board",
+      "domType": "HTMLDivElement",
+      "markupAttributes": {
+        "id": "board",
+        "class": "memory"
+      }
+    },
+    {
+      "selector": "#hide",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "hide"
+      }
+    },
+    {
+      "selector": "#reset",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "reset"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "selector": "#board",
+      "domType": "HTMLDivElement",
+      "markupAttributes": {
+        "id": "board",
+        "class": "memory"
+      }
+    },
+    {
+      "selector": "#result",
+      "domType": "HTMLParagraphElement",
+      "markupAttributes": {
+        "id": "result",
+        "class": "paper"
+      }
+    },
+    {
+      "selector": "#summary",
+      "domType": "HTMLSpanElement",
+      "markupAttributes": {
+        "id": "summary"
+      }
+    }
+  ],
+  "customEvents": [],
+  "runtimeExports": [],
+  "state": "Eight fixed food word tokens; second distinct reveal counts attempt. Correct pair becomes permanently matched; mismatch locks all until Hide mismatch. Hide enabled only at two open mismatched cards, single reveal cannot be hidden. Restart clears open, matched and tries, fixed deck unchanged. No dietary or food-safety advice."
+}
