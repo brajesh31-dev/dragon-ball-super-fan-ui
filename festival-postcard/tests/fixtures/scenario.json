@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "component": "festival-postcard",
+  "scenario": "Event, guest, date and accent values mirror literal text or SVG fill; summary always FICTIONAL INVITATION even if empty fields. Export local festival-postcard.svg is current DOM SVG outerHTML, not sending invitations or source WebP. Existing branded guest default is in source HTML, not exact generic JS/CSS; excluded from new package.",
+  "initial": [
+    {
+      "kind": "text",
+      "selector": "#summary",
+      "expected": "FICTIONAL INVITATION"
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "kind": "fill",
+        "selector": "#event",
+        "value": "Garden meetup"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#title",
+          "expected": "Garden meetup"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "fill",
+        "selector": "#name",
+        "value": "Sample guest"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#guest",
+          "expected": "To Sample guest"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "fill",
+        "selector": "#day",
+        "value": "2026-06-20"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#date",
+          "expected": "2026-06-20"
+        }
+      ]
+    }
+  ],
+  "evidence": "source-derived expected values; actual browser verification pending"
+}
