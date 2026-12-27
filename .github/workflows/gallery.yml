@@ -7,113 +7,43 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: dragon-ball-super-pages-${{ github.ref }}
+  group: dbs-pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install browser test runtime
+      - name: Verify source and package privacy contracts
+        run: node tools/verify-source.cjs
+      - name: Install integrity-locked browser test runtime
         run: |
-          npm install --prefix "$RUNNER_TEMP/dragon-ball-super-browser" --ignore-scripts --no-audit --no-fund playwright@1.56.0
-          "$RUNNER_TEMP/dragon-ball-super-browser/node_modules/.bin/playwright" install --with-deps --only-shell chromium
-      - name: Verify browser and gallery
+          npm ci --prefix tools/test-runtime --ignore-scripts --no-audit --no-fund
+          tools/test-runtime/node_modules/.bin/playwright install --only-shell chromium
+      - name: Audit integrity-locked development dependencies
+        run: npm audit --prefix tools/test-runtime --package-lock-only --ignore-scripts --audit-level=low
+      - name: Verify original browser interactions and clean illustrated package installs
         run: |
-          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/dragon-ball-super-browser/node_modules/playwright"
+          export PLAYWRIGHT_MODULE="$PWD/tools/test-runtime/node_modules/playwright"
           node tools/verify-all.cjs
-      - name: Verify clean package installs
-        run: bash tools/verify-pack.sh
-      - name: Verify private code-only stage, archives and browser
+          bash tools/verify-pack.sh
+      - name: Verify historical local-only neutral edition without publication
         run: |
-          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/dragon-ball-super-browser/node_modules/playwright"
+          export PLAYWRIGHT_MODULE="$PWD/tools/test-runtime/node_modules/playwright"
           node tools/verify-code-only.cjs
-      - name: Verify explicit neutral distribution candidate offline
-        run: |
-          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/dragon-ball-super-browser/node_modules/playwright"
           node tools/prepare-code-only-distribution.cjs --verify-only
-      - name: Assemble gallery
+      - name: Assemble and verify Pages artifact with sitemap
         run: |
-          mkdir _site
-          node -e 'const fs=require("node:fs");for(const file of require("./package.json").files)fs.cpSync(file,"_site/"+file,{recursive:true})'
-          cp robots.txt sitemap.xml _site/
-      - name: Check complete gallery artifact
-        run: |
-          test "$(find _site -name index.html -type f | wc -l)" -eq 26
-          test "$(find _site -name '*.webp' -type f | wc -l)" -eq 26
-          python3 - <<'PY'
-          import json
-          from html.parser import HTMLParser
-          from pathlib import Path
-          import xml.etree.ElementTree as ET
-
-          base = "https://brajesh31-dev.github.io/dragon-ball-super-fan-ui/"
-          site = Path("_site")
-          manifest = json.loads(Path("package.json").read_text(encoding="utf-8"))
-          standalone = [entry for entry in manifest["files"] if (site / entry / "index.html").is_file()]
-          assert len(standalone) == 25 and len(set(standalone)) == 25
-          expected = [base] + [base + slug + "/" for slug in standalone]
-          namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
-          xml = ET.fromstring((site / "sitemap.xml").read_bytes())
-          assert xml.tag == namespace + "urlset"
-          locs = [node.find(namespace + "loc").text for node in xml.findall(namespace + "url")]
-          assert locs == expected, (locs, expected)
-          assert len(set(locs)) == 26
-          for filename in ("robots.txt", "sitemap.xml"):
-              assert (site / filename).read_bytes() == Path(filename).read_bytes()
-          robots = (site / "robots.txt").read_text(encoding="utf-8")
-          assert [line for line in robots.splitlines() if not line.startswith("#")] == [
-              "User-agent: *", "Disallow:", "Sitemap: " + base + "sitemap.xml"
-          ]
-
-          class Head(HTMLParser):
-              def __init__(self):
-                  super().__init__()
-                  self.in_head = False
-                  self.meta = []
-                  self.canonicals = []
-                  self.titles = []
-                  self.in_title = False
-              def handle_starttag(self, tag, attrs):
-                  attrs = dict(attrs)
-                  if tag == "head":
-                      self.in_head = True
-                  if not self.in_head:
-                      return
-                  if tag == "meta":
-                      self.meta.append((attrs.get("name") or attrs.get("property"), attrs.get("content")))
-                  if tag == "link" and attrs.get("rel") == "canonical":
-                      self.canonicals.append(attrs.get("href"))
-                  if tag == "title":
-                      self.in_title = True
-              def handle_endtag(self, tag):
-                  if tag == "head":
-                      self.in_head = False
-                  if tag == "title":
-                      self.in_title = False
-              def handle_data(self, data):
-                  if self.in_title:
-                      self.titles.append(data)
-
-          head = Head()
-          head.feed((site / "index.html").read_text(encoding="utf-8"))
-          assert head.canonicals == [base]
-          assert len(head.titles) == 1 and head.titles[0]
-          metadata = dict(head.meta)
-          keys = ["description", "og:type", "og:site_name", "og:title", "og:description",
-                  "og:url", "twitter:card", "twitter:title", "twitter:description"]
-          for key in keys:
-              assert len([value for name, value in head.meta if name == key]) == 1
-              assert metadata[key]
-          assert metadata["og:type"] == "website" and metadata["og:url"] == base
-          assert metadata["twitter:card"] == "summary"
-          assert metadata["og:title"] == metadata["twitter:title"] == head.titles[0]
-          assert metadata["og:description"] == metadata["twitter:description"] == metadata["description"]
-          print("Verified SEO metadata and 26 distinct public URLs")
-          PY
+          node tools/build-pages.cjs _site
+          node tools/add-pages-seo.cjs _site
+          export PLAYWRIGHT_MODULE="$PWD/tools/test-runtime/node_modules/playwright"
+          mkdir _site/tools
+          cp tools/{verify-all.cjs,test-components.cjs,test-gallery.cjs} _site/tools/
+          node _site/tools/verify-all.cjs
+          rm -r _site/tools
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
