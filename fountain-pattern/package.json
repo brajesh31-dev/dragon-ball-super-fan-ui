@@ -1,6 +1,7 @@
 {
   "name": "@brajesh31-dev/dbs-fountain-pattern",
   "version": "0.1.0",
+  "private": true,
   "description": "Configure an original decorative fountain diagram with symmetric curves and selectable colors; export the exact visual model, not an engineering design.",
   "license": "MIT",
   "files": [
