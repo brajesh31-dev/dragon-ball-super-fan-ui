@@ -1,0 +1,43 @@
+name: Verify and prepare Dragon Ball Super code-only archives
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dragon-ball-code-archives-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build original-code packages and install offline across all scopes
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node tools/build-dragon-ball-code-packages.mjs --source . --output "$RUNNER_TEMP/dragon-ball-archives"
+          node tools/verify-dragon-ball-code-packages.mjs --source . --output "$RUNNER_TEMP/dragon-ball-archives"
+          test "$(find "$RUNNER_TEMP/dragon-ball-archives" -name '*.tgz' | wc -l)" -eq 69
+      - name: Exercise independently installed GitHub archives and umbrella
+        run: |
+          npm ci --prefix tools/test-runtime --ignore-scripts --no-audit --no-fund
+          npm audit --prefix tools/test-runtime --package-lock-only --ignore-scripts --audit-level=low
+          tools/test-runtime/node_modules/.bin/playwright install --only-shell chromium
+          export PLAYWRIGHT_MODULE="$PWD/tools/test-runtime/node_modules/playwright"
+          export DRAGON_BALL_ARCHIVES="$RUNNER_TEMP/dragon-ball-archives"
+          DRAGON_BALL_MODE=individual node tools/verify-installed-contracts.cjs
+          DRAGON_BALL_MODE=umbrella node tools/verify-installed-contracts.cjs
+      - name: Store verified archives without registry submission
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dragon-ball-code-only-${{ github.sha }}
+          path: ${{ runner.temp }}/dragon-ball-archives
+          if-no-files-found: error
+          retention-days: 30
