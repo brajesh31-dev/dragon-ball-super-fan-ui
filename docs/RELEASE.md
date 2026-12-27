@@ -5,7 +5,7 @@ Audit exact source baseline 5289bf6fedb9cc25fc519ece2ce0c242914c9741. Preserve 2
 
 ## Exact candidate scope
 
-22 audited eligible original JS/CSS controls plus umbrella, original names @brajesh31-dev/dbs-<slug> and @brajesh31-dev/dragon-ball-super-fan-ui at proposed v0.1.0. Three named-runtime controls held source-only. See [Package inventory](PACKAGES.md). Strict payload excludes all HTML, artwork and neutral replacements, examples, protected franchise values beyond identity, source-side types, media/audio and dependencies. Only approved code-focused documentation/license/metadata in addition to original script/style. The three authorized destination/scope forms imply 23 names each, 69 candidates only when actually built.
+22 audited eligible original JS/CSS controls plus umbrella, original names @brajesh31-dev/dbs-<slug> and @brajesh31-dev/dragon-ball-super-fan-ui at verified GitHub v0.1.0. Three named-runtime controls held source-only. See [Package inventory](PACKAGES.md). Strict payload excludes all HTML, artwork and neutral replacements, examples, protected franchise values beyond identity, source-side types, media/audio and dependencies. Only approved code-focused documentation/license/metadata in addition to original script/style. The three authorized destination/scope forms imply 23 names each, 69 actual offline-verified variants.
 
 ## Verification gates
 
@@ -28,3 +28,7 @@ Create new output in temporary space, build from exact reviewed source, inspect 
 Public npm staging is deferred, no transfer or publish until explicit approval and normal platform limits/2FA. Offline candidate preparation is reversible; external release/package actions require exact approved scope, commit, artifact and destination. Do not invoke historical publisher, publish private source, change visibility or incur charges without authorization. A failed registry action may have partial effects; inspect actual names, versions and digest before any independently authorized retry. Auth/network error not an absent version. Never overwrite previous artifact or bypass failed security gate.
 
 GitHub Release assets are not GitHub Packages; generated source ZIP/tars at tags may include public source art and are not explicit strict code assets. Verify every authorized named artifact by target SHA, integrity and visibility. Report actual run links, archive counts, held scope, unverified checks and actual deployed Pages link separately. No new release/registry result asserted here. See [Testing](TESTING.md) and [Security](../SECURITY.md).
+
+## Completed v0.1.0 publication record
+
+23 public GitHub package versions and named prereleases, and all 69 exact attachments, verified against source commit `24d9087671b8d496e2ec9ef3fa07bb594e77b416`. See the [verified inventory](STAGING-INVENTORY.md).
