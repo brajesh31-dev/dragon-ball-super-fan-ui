@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "component": "food-memory",
+  "scenario": "Eight fixed food word tokens; second distinct reveal counts attempt. Correct pair becomes permanently matched; mismatch locks all until Hide mismatch. Hide enabled only at two open mismatched cards, single reveal cannot be hidden. Restart clears open, matched and tries, fixed deck unchanged. No dietary or food-safety advice.",
+  "initial": [
+    {
+      "kind": "text",
+      "selector": "#result",
+      "expected": "0/4 pairs · 0 attempts"
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "kind": "named",
+        "name": "Card 1"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#result",
+          "expected": "0/4 pairs · 0 attempts"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "named",
+        "name": "Card 4"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#result",
+          "expected": "1/4 pairs · 1 attempts"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#reset"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#result",
+          "expected": "0/4 pairs · 0 attempts"
+        }
+      ]
+    }
+  ],
+  "evidence": "source-derived expected values; actual browser verification pending"
+}
