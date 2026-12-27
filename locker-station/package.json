@@ -1,6 +1,7 @@
 {
   "name": "@brajesh31-dev/dbs-locker-station",
   "version": "0.1.0",
+  "private": true,
   "description": "Assign each fictional guest a unique locker number, reject occupied slots, and release a locker with undo.",
   "license": "MIT",
   "files": [
