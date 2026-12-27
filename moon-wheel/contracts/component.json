@@ -1,0 +1,61 @@
+{
+  "component": "moon-wheel",
+  "baseline": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "package": "@brajesh31-dev/dbs-moon-wheel",
+  "version": "0.1.0",
+  "nativeDOM": true,
+  "exportedMethods": [],
+  "customEvents": [],
+  "controls": {
+    "phase": {
+      "tag": "input",
+      "attributes": {
+        "type": "range",
+        "min": "0",
+        "max": "8",
+        "value": "2"
+      }
+    },
+    "next": {
+      "tag": "button",
+      "attributes": {}
+    },
+    "reset": {
+      "tag": "button",
+      "attributes": {}
+    }
+  },
+  "declaredOutputs": {
+    "summary": {
+      "tag": "span",
+      "attributes": {}
+    },
+    "phases": {
+      "tag": "div",
+      "attributes": {
+        "class": "phases"
+      }
+    },
+    "illum": {
+      "tag": "p",
+      "attributes": {
+        "class": "display"
+      }
+    },
+    "status": {
+      "tag": "p",
+      "attributes": {
+        "role": "status"
+      }
+    }
+  },
+  "nativeHandlers": {
+    "phase": "input: choose toy phase index0\u20138",
+    "next": "click: increment modulo8",
+    "reset": "click: set0"
+  },
+  "runtime": "moon-wheel.js",
+  "illustration": "assets/moon-wheel.webp",
+  "illustrationInRuntime": false,
+  "sourceHasAssetInclusiveManifest": true
+}
