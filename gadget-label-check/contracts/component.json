@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "component": "gadget-label-check",
+  "baselineCommit": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "source": {
+    "entry": "index.html",
+    "script": "gadget-label-check.js",
+    "style": "gadget-label-check.css",
+    "art": "assets/gadget-label-check.webp",
+    "sha256": {
+      "index.html": "5a28459bca2416dce57310932a563f4f0969805cab1c587c2f58105859af1683",
+      "gadget-label-check.js": "0a21f1da6187fdbc185550f68dd4ae0bd97df6f2d741517d10727975d685dcaf",
+      "gadget-label-check.css": "2f512f9831908f1441e46545cba8c6802a6aa86ba5c3608315793cd9d9e11c04",
+      "assets/gadget-label-check.webp": "04ee0e1865a953b88efbf9aa97939c4c60c19d3b7edcad2c242516fe15766e55"
+    }
+  },
+  "package": {
+    "name": "@brajesh31-dev/dbs-gadget-label-check",
+    "version": "0.1.0",
+    "sourceVersion": "0.1.0",
+    "plannedCodeVersion": "0.1.0",
+    "sourceIsIllustrated": true,
+    "codeOnlyCandidate": true,
+    "availability": "conditional, not verified v0.1.0 publication"
+  },
+  "controls": [
+    {
+      "selector": "#payload",
+      "domType": "HTMLInputElement",
+      "markupAttributes": {
+        "id": "payload",
+        "inputmode": "numeric",
+        "maxlength": "5"
+      }
+    },
+    {
+      "selector": "#generate",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "generate"
+      }
+    },
+    {
+      "selector": "#input",
+      "domType": "HTMLInputElement",
+      "markupAttributes": {
+        "id": "input",
+        "inputmode": "numeric",
+        "maxlength": "6"
+      }
+    },
+    {
+      "selector": "#check",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "check"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "selector": "#code",
+      "domType": "HTMLElement",
+      "markupAttributes": {
+        "id": "code"
+      }
+    },
+    {
+      "selector": "#stripes",
+      "domType": "HTMLDivElement",
+      "markupAttributes": {
+        "id": "stripes",
+        "class": "stripes"
+      }
+    },
+    {
+      "selector": "#validation",
+      "domType": "HTMLParagraphElement",
+      "markupAttributes": {
+        "id": "validation",
+        "class": "paper"
+      }
+    },
+    {
+      "selector": "#summary",
+      "domType": "HTMLSpanElement",
+      "markupAttributes": {
+        "id": "summary"
+      }
+    },
+    {
+      "selector": "#status",
+      "domType": "HTMLParagraphElement",
+      "markupAttributes": {
+        "id": "status",
+        "role": "status"
+      }
+    }
+  ],
+  "customEvents": [],
+  "runtimeExports": [],
+  "state": "Only five ASCII digits accepted for toy payload; generated six-digit string with deterministic check digit, decorative stripe widths are not a barcode. Generate copies displayed code into validation field; Check validates current independent input. Invalid payload clears stripes and disables Generate but may leave prior summary/validation. No credential, security, product identifier or external verification."
+}
