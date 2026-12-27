@@ -1,0 +1,37 @@
+name: Premium source-only contracts
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dbs-source-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate source boundaries and developer docs
+        run: |
+          node tools/verify-source.cjs
+          python tools/verify-doc-links.py
+          node tools/build-pages.cjs _site
+          node tools/add-pages-seo.cjs _site
+      - name: Validate all 25 native selector declarations
+        run: |
+          npm install --prefix "$RUNNER_TEMP/dragon-ball-types" --ignore-scripts --no-audit --no-fund typescript@5.6.3
+          "$RUNNER_TEMP/dragon-ball-types/node_modules/.bin/tsc" --noEmit --strict --lib ES2022,DOM --module NodeNext --moduleResolution NodeNext */types/component.d.ts
+      - name: Validate native DOM contracts and fixtures
+        run: node tools/verify-native-static.cjs
+      - name: Execute actual native DOM fixture browser cases
+        run: |
+          npm ci --prefix tools/test-runtime --ignore-scripts --no-audit --no-fund
+          tools/test-runtime/node_modules/.bin/playwright install --only-shell chromium
+          export PLAYWRIGHT_MODULE="$PWD/tools/test-runtime/node_modules/playwright"
+          node tools/verify-native-contracts.cjs
