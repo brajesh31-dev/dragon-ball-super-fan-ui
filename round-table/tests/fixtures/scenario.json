@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "component": "round-table",
+  "scenario": "Source-specific Round Table native DOM transitions",
+  "initial": [
+    {
+      "kind": "text",
+      "selector": "#summary",
+      "expected": "3/6 SEATED"
+    },
+    {
+      "kind": "count",
+      "selector": "#seats circle",
+      "expected": 6
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#rotate"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "3/6 SEATED"
+        },
+        {
+          "kind": "count",
+          "selector": "#seats circle",
+          "expected": 6
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#clear"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "0/6 SEATED"
+        },
+        {
+          "kind": "text",
+          "selector": "#labels",
+          "expected": "1: Open \u00b7 2: Open \u00b7 3: Open \u00b7 4: Open \u00b7 5: Open \u00b7 6: Open"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#rotate"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "0/6 SEATED"
+        }
+      ]
+    }
+  ]
+}
