@@ -1,6 +1,7 @@
 {
   "name": "@brajesh31-dev/dbs-orbit-ellipse",
   "version": "0.1.0",
+  "private": true,
   "description": "Move an illustrative point around a geometric ellipse, change its vertical radius, and display actual model coordinates; not orbital physics.",
   "license": "MIT",
   "files": [
