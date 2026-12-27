@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "component": "gadget-label-check",
+  "scenario": "Only five ASCII digits accepted for toy payload; generated six-digit string with deterministic check digit, decorative stripe widths are not a barcode. Generate copies displayed code into validation field; Check validates current independent input. Invalid payload clears stripes and disables Generate but may leave prior summary/validation. No credential, security, product identifier or external verification.",
+  "initial": [
+    {
+      "kind": "text",
+      "selector": "#code",
+      "expected": "123453"
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#generate"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#code",
+          "expected": "123453"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#check"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#validation",
+          "expected": "Valid toy code"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "fill",
+        "selector": "#input",
+        "value": "123450"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#code",
+          "expected": "123453"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#check"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#validation",
+          "expected": "Invalid toy code"
+        }
+      ]
+    }
+  ],
+  "evidence": "source-derived expected values; actual browser verification pending"
+}
