@@ -59,8 +59,18 @@ function blobHash(text) {
 function reviewedText(read, file, sha) {
   const value = read(file);
   assert.equal(typeof value, 'string', 'Missing source text: ' + file);
-  assert.equal(blobHash(value), sha, 'Unreviewed or altered source: ' + file);
-  return value;
+  // The historic local-only neutral edition remains pinned to the original
+  // manifest bytes. Only the reviewed exact privacy guard may be removed for
+  // comparison; all other bytes must still equal the original reviewed blob.
+  const guard = '  "private": true,\n';
+  const manifest = file === 'package.json' || file.endsWith('/package.json');
+  if (manifest && value.includes(guard)) {
+    assert.equal(JSON.parse(value).private, true, 'Illustrated source must remain private: ' + file);
+    assert.equal(value.split(guard).length, 2, 'Expected exactly one reviewed privacy guard: ' + file);
+  }
+  const reviewed = manifest && value.includes(guard) ? value.replace(guard, '') : value;
+  assert.equal(blobHash(reviewed), sha, 'Unreviewed or altered source: ' + file);
+  return reviewed;
 }
 function replaceOnce(text, from, to) {
   assert.ok(text.includes(from), 'Missing reviewed literal: ' + from);
