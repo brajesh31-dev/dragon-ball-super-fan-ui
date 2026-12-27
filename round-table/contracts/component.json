@@ -1,0 +1,114 @@
+{
+  "component": "round-table",
+  "baseline": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "package": "@brajesh31-dev/dbs-round-table",
+  "version": "0.1.0",
+  "nativeDOM": true,
+  "exportedMethods": [],
+  "customEvents": [],
+  "controls": {
+    "guest": {
+      "tag": "select",
+      "attributes": {},
+      "options": [
+        {
+          "value": "Goku",
+          "label": "Goku"
+        },
+        {
+          "value": "Beerus",
+          "label": "Beerus"
+        },
+        {
+          "value": "Whis",
+          "label": "Whis"
+        },
+        {
+          "value": "Bulma",
+          "label": "Bulma"
+        }
+      ]
+    },
+    "seat": {
+      "tag": "select",
+      "attributes": {},
+      "options": [
+        {
+          "value": "0",
+          "label": "1"
+        },
+        {
+          "value": "1",
+          "label": "2"
+        },
+        {
+          "value": "2",
+          "label": "3"
+        },
+        {
+          "value": "3",
+          "label": "4"
+        },
+        {
+          "value": "4",
+          "label": "5"
+        },
+        {
+          "value": "5",
+          "label": "6"
+        }
+      ]
+    },
+    "place": {
+      "tag": "button",
+      "attributes": {}
+    },
+    "rotate": {
+      "tag": "button",
+      "attributes": {}
+    },
+    "clear": {
+      "tag": "button",
+      "attributes": {}
+    }
+  },
+  "declaredOutputs": {
+    "summary": {
+      "tag": "span",
+      "attributes": {}
+    },
+    "table": {
+      "tag": "svg",
+      "attributes": {
+        "viewbox": "0 0 300 280"
+      }
+    },
+    "seats": {
+      "tag": "g",
+      "attributes": {}
+    },
+    "labels": {
+      "tag": "p",
+      "attributes": {
+        "class": "paper"
+      }
+    },
+    "status": {
+      "tag": "p",
+      "attributes": {
+        "role": "status"
+      }
+    }
+  },
+  "nativeHandlers": {
+    "guest": "read existing source preset on Place",
+    "seat": "read zero-based seat index on Place",
+    "place": "click: unique guest placement",
+    "rotate": "click: rotate slot array",
+    "clear": "click: empty slot array"
+  },
+  "runtime": "round-table.js",
+  "illustration": "assets/round-table.webp",
+  "illustrationInRuntime": false,
+  "sourceHasAssetInclusiveManifest": true
+}
