@@ -1,0 +1,88 @@
+{
+  "component": "orbit-ellipse",
+  "baseline": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "package": "@brajesh31-dev/dbs-orbit-ellipse",
+  "version": "0.1.0",
+  "nativeDOM": true,
+  "exportedMethods": [],
+  "customEvents": [],
+  "controls": {
+    "angle": {
+      "tag": "input",
+      "attributes": {
+        "type": "range",
+        "min": "0",
+        "max": "360",
+        "value": "0"
+      }
+    },
+    "radius": {
+      "tag": "input",
+      "attributes": {
+        "type": "range",
+        "min": "20",
+        "max": "90",
+        "value": "70"
+      }
+    },
+    "quarter": {
+      "tag": "button",
+      "attributes": {}
+    }
+  },
+  "declaredOutputs": {
+    "summary": {
+      "tag": "span",
+      "attributes": {}
+    },
+    "orbit": {
+      "tag": "svg",
+      "attributes": {
+        "viewbox": "0 0 320 240"
+      }
+    },
+    "track": {
+      "tag": "ellipse",
+      "attributes": {
+        "cx": "160",
+        "cy": "120",
+        "rx": "120",
+        "ry": "70",
+        "fill": "none",
+        "stroke": "#7ad5ed",
+        "stroke-width": "3",
+        "stroke-dasharray": "7 5"
+      }
+    },
+    "point": {
+      "tag": "circle",
+      "attributes": {
+        "r": "10",
+        "fill": "#72dcf0",
+        "stroke": "white",
+        "stroke-width": "2"
+      }
+    },
+    "coords": {
+      "tag": "p",
+      "attributes": {
+        "class": "paper"
+      }
+    },
+    "status": {
+      "tag": "p",
+      "attributes": {
+        "role": "status"
+      }
+    }
+  },
+  "nativeHandlers": {
+    "angle": "input: model angle",
+    "radius": "input: toy vertical radius",
+    "quarter": "click: add90 modulo360"
+  },
+  "runtime": "orbit-ellipse.js",
+  "illustration": "assets/orbit-ellipse.webp",
+  "illustrationInRuntime": false,
+  "sourceHasAssetInclusiveManifest": true
+}
