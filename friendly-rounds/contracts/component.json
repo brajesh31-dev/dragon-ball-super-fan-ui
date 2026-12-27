@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "component": "friendly-rounds",
+  "baselineCommit": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "source": {
+    "entry": "index.html",
+    "script": "friendly-rounds.js",
+    "style": "friendly-rounds.css",
+    "art": "assets/friendly-rounds.webp",
+    "sha256": {
+      "index.html": "104de6fd6d98b862f491002aa844dc6b6040b40186c36bc83720bbc3588c32d3",
+      "friendly-rounds.js": "4f5a5d473d5889fda714f4f0415e1253360f9a038bd05c461124ec67e697fac5",
+      "friendly-rounds.css": "39aec66948a0c918d07c0535ac9a7ed13c026d49f52d883ca807e6d3f4e979e6",
+      "assets/friendly-rounds.webp": "a167205fa812e55eec7f40cd6ef6b7ced994901e321ae9cfb86b16a1467b4805"
+    }
+  },
+  "package": {
+    "name": "@brajesh31-dev/dbs-friendly-rounds",
+    "version": "0.1.0",
+    "sourceVersion": "0.1.0",
+    "plannedCodeVersion": null,
+    "sourceIsIllustrated": true,
+    "codeOnlyCandidate": false,
+    "availability": "held source-only"
+  },
+  "controls": [
+    {
+      "selector": "#goku",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "goku"
+      }
+    },
+    {
+      "selector": "#beerus",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "beerus"
+      }
+    },
+    {
+      "selector": "#undo",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "undo"
+      }
+    },
+    {
+      "selector": "#reset",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "reset"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "selector": "#a",
+      "domType": "HTMLElement",
+      "markupAttributes": {
+        "id": "a"
+      }
+    },
+    {
+      "selector": "#b",
+      "domType": "HTMLElement",
+      "markupAttributes": {
+        "id": "b"
+      }
+    },
+    {
+      "selector": "#result",
+      "domType": "HTMLParagraphElement",
+      "markupAttributes": {
+        "id": "result",
+        "class": "paper"
+      }
+    },
+    {
+      "selector": "#rounds",
+      "domType": "HTMLOListElement",
+      "markupAttributes": {
+        "id": "rounds"
+      }
+    },
+    {
+      "selector": "#summary",
+      "domType": "HTMLSpanElement",
+      "markupAttributes": {
+        "id": "summary"
+      }
+    }
+  ],
+  "customEvents": [],
+  "runtimeExports": [],
+  "state": "Fixed fictional participant names are embedded in JS. Add local round token, winning sample series at two rounds for either participant; both add buttons disable on winner. Undo pops latest, can reopen series; Reset empties. This is benign fictional tally, no real competition, combat, wagering or advice. Held source-only."
+}
