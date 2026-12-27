@@ -1,6 +1,7 @@
 {
   "name": "@brajesh31-dev/dbs-planet-palette",
   "version": "0.1.0",
+  "private": true,
   "description": "Customize a digital planet palette using hue, saturation and lightness, and calculate a contrasting opposite hue.",
   "license": "MIT",
   "files": [
