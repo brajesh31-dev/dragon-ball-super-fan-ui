@@ -1,0 +1,81 @@
+{
+  "component": "visitor-tickets",
+  "baseline": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "package": "@brajesh31-dev/dbs-visitor-tickets",
+  "version": "0.1.0",
+  "nativeDOM": true,
+  "exportedMethods": [],
+  "customEvents": [],
+  "controls": {
+    "gate": {
+      "tag": "select",
+      "attributes": {},
+      "options": [
+        {
+          "value": "Blue",
+          "label": "Blue"
+        },
+        {
+          "value": "Orange",
+          "label": "Orange"
+        }
+      ]
+    },
+    "size": {
+      "tag": "input",
+      "attributes": {
+        "type": "range",
+        "min": "1",
+        "max": "5",
+        "value": "3"
+      }
+    },
+    "issue": {
+      "tag": "button",
+      "attributes": {}
+    },
+    "undo": {
+      "tag": "button",
+      "attributes": {}
+    },
+    "export": {
+      "tag": "button",
+      "attributes": {}
+    }
+  },
+  "declaredOutputs": {
+    "summary": {
+      "tag": "span",
+      "attributes": {}
+    },
+    "tickets": {
+      "tag": "div",
+      "attributes": {
+        "class": "cards"
+      }
+    },
+    "capacity": {
+      "tag": "p",
+      "attributes": {
+        "class": "paper"
+      }
+    },
+    "status": {
+      "tag": "p",
+      "attributes": {
+        "role": "status"
+      }
+    }
+  },
+  "nativeHandlers": {
+    "gate": "read selected fictional gate on Issue",
+    "size": "read group count1\u20135 on Issue",
+    "issue": "click: add if within12",
+    "undo": "click: cancel latest",
+    "export": "click: local JSON snapshot"
+  },
+  "runtime": "visitor-tickets.js",
+  "illustration": "assets/visitor-tickets.webp",
+  "illustrationInRuntime": false,
+  "sourceHasAssetInclusiveManifest": true
+}
