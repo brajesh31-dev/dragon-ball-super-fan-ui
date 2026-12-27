@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "component": "planet-scale",
+  "scenario": "Source-specific Planet Scale native DOM transitions",
+  "initial": [
+    {
+      "kind": "text",
+      "selector": "#summary",
+      "expected": "MODEL RADII 30 / 60"
+    },
+    {
+      "kind": "text",
+      "selector": "#ratio",
+      "expected": "Cyan/orange area ratio: 4.00\u00d7"
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#swap"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "MODEL RADII 60 / 30"
+        },
+        {
+          "kind": "text",
+          "selector": "#ratio",
+          "expected": "Cyan/orange area ratio: 0.25\u00d7"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "fill",
+        "selector": "#r1",
+        "value": "30"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#ratio",
+          "expected": "Cyan/orange area ratio: 1.00\u00d7"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "fill",
+        "selector": "#r2",
+        "value": "60"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#ratio",
+          "expected": "Cyan/orange area ratio: 4.00\u00d7"
+        }
+      ]
+    }
+  ]
+}
