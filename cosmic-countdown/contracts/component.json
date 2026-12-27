@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "component": "cosmic-countdown",
+  "baselineCommit": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "source": {
+    "entry": "index.html",
+    "script": "cosmic-countdown.js",
+    "style": "cosmic-countdown.css",
+    "art": "assets/cosmic-countdown.webp",
+    "sha256": {
+      "index.html": "7f96f3fa7983142fae0670445cd0b38d00f0a0b9692355eb8ba1aae4411b9675",
+      "cosmic-countdown.js": "112d21662f2db3eb0ffa0ff0cfe48839eb5f55e968698f30fc8491a3f3714ad1",
+      "cosmic-countdown.css": "8148bf50cde01323642fce6939776529d7680de86f245c3bd7e25ae27990e87f",
+      "assets/cosmic-countdown.webp": "c1ccdb9939551a9bbbe92bff75f2874c2c1bb06bec898d97fbedf2bc1f3c7f8e"
+    }
+  },
+  "package": {
+    "name": "@brajesh31-dev/dbs-cosmic-countdown",
+    "version": "0.1.0",
+    "sourceVersion": "0.1.0",
+    "plannedCodeVersion": "0.1.0",
+    "sourceIsIllustrated": true,
+    "codeOnlyCandidate": true,
+    "availability": "conditional, not verified v0.1.0 publication"
+  },
+  "controls": [
+    {
+      "selector": "#duration",
+      "domType": "HTMLSelectElement",
+      "markupAttributes": {
+        "id": "duration"
+      }
+    },
+    {
+      "selector": "#start",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "start"
+      }
+    },
+    {
+      "selector": "#pause",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "pause"
+      }
+    },
+    {
+      "selector": "#reset",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "reset"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "selector": "#ring",
+      "domType": "SVGCircleElement",
+      "markupAttributes": {
+        "id": "ring",
+        "cx": "110",
+        "cy": "110",
+        "r": "90",
+        "fill": "none",
+        "stroke": "#f98d2d",
+        "stroke-width": "14",
+        "transform": "rotate(-90 110 110)"
+      }
+    },
+    {
+      "selector": "#time",
+      "domType": "SVGTextElement",
+      "markupAttributes": {
+        "id": "time",
+        "x": "110",
+        "y": "119",
+        "text-anchor": "middle",
+        "font-family": "monospace",
+        "font-size": "35",
+        "font-weight": "bold",
+        "fill": "#163b7d"
+      }
+    },
+    {
+      "selector": "#summary",
+      "domType": "HTMLSpanElement",
+      "markupAttributes": {
+        "id": "summary"
+      }
+    }
+  ],
+  "customEvents": [],
+  "runtimeExports": [],
+  "state": "Native duration 10/20/30 seconds. Start uses performance.now deadline; Pause stores remaining time, Resume starts new deadline, Reset returns current selected duration. A 50ms interval redraws ring and one-decimal remaining even when paused; only actual elapsed time is counted, not ticks. At zero COMPLETE disables Start until Reset. Changing duration resets only when not running. Local countdown, not a real astronomical/event timer."
+}
