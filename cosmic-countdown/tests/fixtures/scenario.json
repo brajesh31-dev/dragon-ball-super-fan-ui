@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "component": "cosmic-countdown",
+  "scenario": "Native duration 10/20/30 seconds. Start uses performance.now deadline; Pause stores remaining time, Resume starts new deadline, Reset returns current selected duration. A 50ms interval redraws ring and one-decimal remaining even when paused; only actual elapsed time is counted, not ticks. At zero COMPLETE disables Start until Reset. Changing duration resets only when not running. Local countdown, not a real astronomical/event timer.",
+  "initial": [
+    {
+      "kind": "text",
+      "selector": "#summary",
+      "expected": "READY / PAUSED"
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "kind": "select",
+        "selector": "#duration",
+        "value": "20"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#time",
+          "expected": "20.0"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#reset"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#time",
+          "expected": "20.0"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "select",
+        "selector": "#duration",
+        "value": "10"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#time",
+          "expected": "10.0"
+        }
+      ]
+    }
+  ],
+  "evidence": "source-derived expected values; actual browser verification pending"
+}
