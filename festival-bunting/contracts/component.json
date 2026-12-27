@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "component": "festival-bunting",
+  "baselineCommit": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "source": {
+    "entry": "index.html",
+    "script": "festival-bunting.js",
+    "style": "festival-bunting.css",
+    "art": "assets/festival-bunting.webp",
+    "sha256": {
+      "index.html": "a4accccb7044fcea79e82bffe14a844d2836b2e4e60b9df18ca55a6cb765432e",
+      "festival-bunting.js": "b4c27e0872f2e720c8ef07014569486dec8943d8d81346ac2bc9ac72525f970a",
+      "festival-bunting.css": "e49d3409414f158358e3ee470d20feb1b94abc3eee22ca47e76f03a49dae474a",
+      "assets/festival-bunting.webp": "fafd1aa9372749c37da0ceab442fb8fc3373f1fdb1ff3ff3a51bdec0a720d12c"
+    }
+  },
+  "package": {
+    "name": "@brajesh31-dev/dbs-festival-bunting",
+    "version": "0.1.0",
+    "sourceVersion": "0.1.0",
+    "plannedCodeVersion": "0.1.0",
+    "sourceIsIllustrated": true,
+    "codeOnlyCandidate": true,
+    "availability": "conditional, not verified v0.1.0 publication"
+  },
+  "controls": [
+    {
+      "selector": "#repeat",
+      "domType": "HTMLInputElement",
+      "markupAttributes": {
+        "id": "repeat",
+        "type": "range",
+        "min": "3",
+        "max": "10"
+      }
+    },
+    {
+      "selector": "#shape",
+      "domType": "HTMLSelectElement",
+      "markupAttributes": {
+        "id": "shape"
+      }
+    },
+    {
+      "selector": "#color",
+      "domType": "HTMLSelectElement",
+      "markupAttributes": {
+        "id": "color"
+      }
+    },
+    {
+      "selector": "#save",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "save"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "selector": "#flags",
+      "domType": "SVGGElement",
+      "markupAttributes": {
+        "id": "flags"
+      }
+    },
+    {
+      "selector": "#bunting",
+      "domType": "SVGSVGElement",
+      "markupAttributes": {
+        "id": "bunting",
+        "xmlns": "http://www.w3.org/2000/svg",
+        "viewbox": "0 0 340 210"
+      }
+    },
+    {
+      "selector": "#summary",
+      "domType": "HTMLSpanElement",
+      "markupAttributes": {
+        "id": "summary"
+      }
+    }
+  ],
+  "customEvents": [],
+  "runtimeExports": [],
+  "state": "Repeat 3–10, Point/Swallowtail shape and first-color selector rebuild one SVG path per flag. Alternating flags use fixed cyan; first color applies even index only. Export saves existing SVG outerHTML as festival-bunting.svg, not source illustration. No physical production specification."
+}
