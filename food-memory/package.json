@@ -1,6 +1,7 @@
 {
   "name": "@brajesh31-dev/dbs-food-memory",
   "version": "0.1.0",
+  "private": true,
   "description": "Reveal and match pairs of fictional food-icon cards, count attempts, and restart a fixed sample memory board.",
   "license": "MIT",
   "files": [
