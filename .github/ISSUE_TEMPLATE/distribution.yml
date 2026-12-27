@@ -1,0 +1,34 @@
+
+name: Local archive or installed runtime defect
+description: Report an exact candidate or verified package issue.
+title: "[Distribution]: "
+body:
+  - type: input
+    id: identity
+    attributes:
+      label: Scope, name, version, SHA and archive digest
+      description: Illustrated source, historical neutral or strict candidate; local or verified registry.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Actual installed paths and reproduction
+      description: Individual or umbrella form, response-byte provenance and compatible synthetic host markup.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected versus actual outcome
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Reporting boundaries
+      options:
+        - label: No secrets, real records, unauthorized artwork or named source values attached.
+          required: true
+        - label: I distinguished offline archive readiness from actual registry availability.
+          required: true
