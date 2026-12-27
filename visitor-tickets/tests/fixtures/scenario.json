@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "component": "visitor-tickets",
+  "scenario": "Source-specific Visitor Tickets native DOM transitions",
+  "initial": [
+    {
+      "kind": "text",
+      "selector": "#summary",
+      "expected": "0/12 VISITORS"
+    },
+    {
+      "kind": "text",
+      "selector": "#capacity",
+      "expected": "12 spaces remaining"
+    },
+    {
+      "kind": "disabled",
+      "selector": "#undo",
+      "expected": true
+    }
+  ],
+  "steps": [
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#issue"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "3/12 VISITORS"
+        },
+        {
+          "kind": "text",
+          "selector": "#tickets .card:first-child strong",
+          "expected": "PASS 001"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "fill",
+        "selector": "#size",
+        "value": "5"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "3/12 VISITORS"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#issue"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "8/12 VISITORS"
+        },
+        {
+          "kind": "text",
+          "selector": "#capacity",
+          "expected": "4 spaces remaining"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#issue"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "8/12 VISITORS"
+        },
+        {
+          "kind": "text",
+          "selector": "#status",
+          "expected": "Group exceeds remaining capacity."
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#undo"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "3/12 VISITORS"
+        }
+      ]
+    },
+    {
+      "action": {
+        "kind": "click",
+        "selector": "#issue"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#summary",
+          "expected": "8/12 VISITORS"
+        },
+        {
+          "kind": "text",
+          "selector": "#tickets .card:last-child strong",
+          "expected": "PASS 003"
+        }
+      ]
+    }
+  ]
+}
