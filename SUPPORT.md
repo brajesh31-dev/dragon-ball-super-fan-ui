@@ -31,3 +31,11 @@ Dragon Ball Super Fan UI is an unofficial demonstration library of 25 standalone
 No guaranteed response time, paid help desk, or official anime support is offered by this repository. Keep questions within the scope of this UI source. If the issue is an external service or framework problem, identify the boundary without attributing it to this repository prematurely.
 
 When resolving an issue, link the verified fix or explain why the reported behavior is intentional. A merged source change does not necessarily mean the live Pages deployment has been updated; consult the repository's [Actions history](https://github.com/brajesh31-dev/dragon-ball-super-fan-ui/actions) and confirm the actual deployed behavior.
+
+## Strict candidate troubleshooting
+
+Historical local illustrated archives and earlier alternative cosmic-festival-* neutral offline tooling have different payloads from proposed strict v0.1.0. The strict archive has no full HTML, artwork or placeholder art. A consumer must supply compatible native markup and independent lawfully usable art, with exact installed JS/CSS paths. Round Table, Locker Station and Friendly Rounds stay source-only due to named runtime literals; all 25 chapters remain in original source gallery.
+
+If installed code does not start, check required document-global selectors before deferred script execution, native input types and actual resource bytes. If registry version unavailable, verify actual independently published identity; a local tarball is not availability. Public npm staging remains deferred. For package problem, provide name, version, archive digest, source SHA, package form, actual installed paths and synthetic reproduction.
+
+Festival Checklist filter affects visible records, not export; Pixel Clues success indicates matching row/column totals, not unique target image. Countdown is local only. Gadget Contrast ratio is not whole-page accessibility certification. For SVG downloads inspect contents before sharing and remove unsuited synthetic data; no external communication is made. See [Testing](docs/TESTING.md), [Privacy](PRIVACY.md) and [Package inventory](docs/PACKAGES.md).
