@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "component": "festival-schedule",
+  "baselineCommit": "5289bf6fedb9cc25fc519ece2ce0c242914c9741",
+  "source": {
+    "entry": "index.html",
+    "script": "festival-schedule.js",
+    "style": "festival-schedule.css",
+    "art": "assets/festival-schedule.webp",
+    "sha256": {
+      "index.html": "e62b350dc44ee66d20277fff5978072d33a68321e9eb8968c8d179b9ce856531",
+      "festival-schedule.js": "771b5b057196095278284c276e0b11cef4105c66deeb5495767cc75b7ab29b65",
+      "festival-schedule.css": "abfc1233f30511313172a8b9d18060e7ada3e32f4d5d11b2f78b0045c615c1f5",
+      "assets/festival-schedule.webp": "970958acf791b43cbc7cc9e9eee62609fdf42c43486de37c78d037b490400f90"
+    }
+  },
+  "package": {
+    "name": "@brajesh31-dev/dbs-festival-schedule",
+    "version": "0.1.0",
+    "sourceVersion": "0.1.0",
+    "plannedCodeVersion": "0.1.0",
+    "sourceIsIllustrated": true,
+    "codeOnlyCandidate": true,
+    "availability": "conditional, not verified v0.1.0 publication"
+  },
+  "controls": [
+    {
+      "selector": "#name",
+      "domType": "HTMLInputElement",
+      "markupAttributes": {
+        "id": "name",
+        "maxlength": "35"
+      }
+    },
+    {
+      "selector": "#time",
+      "domType": "HTMLInputElement",
+      "markupAttributes": {
+        "id": "time",
+        "type": "time"
+      }
+    },
+    {
+      "selector": "#duration",
+      "domType": "HTMLInputElement",
+      "markupAttributes": {
+        "id": "duration",
+        "type": "range",
+        "min": "15",
+        "max": "120",
+        "step": "15"
+      }
+    },
+    {
+      "selector": "#add",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "add"
+      }
+    },
+    {
+      "selector": "#undo",
+      "domType": "HTMLButtonElement",
+      "markupAttributes": {
+        "id": "undo"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "selector": "#events",
+      "domType": "HTMLDivElement",
+      "markupAttributes": {
+        "id": "events",
+        "class": "cards"
+      }
+    },
+    {
+      "selector": "#conflicts",
+      "domType": "HTMLParagraphElement",
+      "markupAttributes": {
+        "id": "conflicts",
+        "class": "paper"
+      }
+    },
+    {
+      "selector": "#summary",
+      "domType": "HTMLSpanElement",
+      "markupAttributes": {
+        "id": "summary"
+      }
+    },
+    {
+      "selector": "#status",
+      "domType": "HTMLParagraphElement",
+      "markupAttributes": {
+        "id": "status",
+        "role": "status"
+      }
+    }
+  ],
+  "customEvents": [],
+  "runtimeExports": [],
+  "state": "Starts with Garden tour fixed 10:00–11:00. Add trimmed name and same-day interval, rejects missing name/time or end>1440. Displays sorted by start; overlap pair list uses strict half-open comparisons so touching endpoints allowed. Undo removes last added row, preserves initial row. Invalid status can remain after successful draw. No calendar or notification."
+}
